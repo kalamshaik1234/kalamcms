@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Student List</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "sidebar-light": "#ffffff",
+                        "sidebar-dark": "#18232e",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.sidebar-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #e2e8f0;
+            border-radius: 20px;
+        }
+        .dark .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<aside class="flex h-full w-72 flex-col bg-sidebar-light dark:bg-sidebar-dark border-r border-slate-200 dark:border-slate-800 shadow-[1px_0_20px_rgba(0,0,0,0.03)] z-20 transition-all duration-300">
+<div class="px-6 py-8 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center size-10 rounded-lg bg-primary text-white shadow-lg shadow-primary/30 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="University Logo showing an abstract shield or book icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqo3Q2Mf6HRIbFaAQM68EvopqYD-OMEgChA2dX43yrIsjUw0XUlzBg8uEI_kuUkNf9wfY0jxEc7XxK1GVs6xLNbI_YliqGZe3seefSH-o3Vjzvx25NW07NuYQox6QhVXBqkp28_krkOXum_CimlXGVZORFhjVqbf7vLw_wnBQNEq3C0wFgMeh5S8pB9rBcXbrs5KSkuTkLHWxO4b_PT2w8xYEHw4fqig25URrdJZ8G5guBDDDaaKsmvbFLjPTUA3KmS68E_1XNRu4');"></div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-semibold leading-tight tracking-tight">St. Lexend Univ.</h1>
+<span class="text-slate-500 dark:text-slate-400 text-xs font-normal">Faculty Portal</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto sidebar-scroll px-4 pb-4">
+<div class="flex flex-col gap-1">
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Main Menu</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">auto_stories</span>
+<span class="text-sm font-medium">My Subjects</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">calendar_month</span>
+<span class="text-sm font-medium">Attendance</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">school</span>
+<span class="text-sm font-medium">Academics</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<div class="flex flex-col gap-1">
+<button class="group flex w-full items-center justify-between rounded-lg bg-primary/10 px-3 py-2.5 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[22px]" data-weight="fill">groups</span>
+<span class="text-sm font-medium text-primary">Students</span>
+</div>
+<span class="material-symbols-outlined text-primary/70 text-[20px]">expand_less</span>
+</button>
+<div class="flex flex-col gap-1 pl-3 relative ml-2.5 border-l border-primary/20">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 bg-transparent text-primary relative" href="#">
+<div class="absolute -left-[14px] top-1/2 -translate-y-1/2 w-2 h-[2px] bg-primary"></div>
+<span class="text-sm font-medium">All Students</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">Add Student</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">Mentorship</span>
+</a>
+</div>
+</div>
+<div class="my-2 h-px w-full bg-slate-100 dark:bg-slate-800"></div>
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Account</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">notifications</span>
+<span class="text-sm font-medium">Notifications</span>
+</div>
+<span class="flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white shadow-sm">3</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</div>
+</button>
+</div>
+</nav>
+<div class="mt-auto px-4 pb-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="mb-4 flex items-center gap-3 px-2">
+<div class="size-9 rounded-full bg-slate-200 bg-center bg-cover border-2 border-white dark:border-slate-700 shadow-sm" data-alt="Portrait of a professor wearing glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBu49G1uiWD78zkg_PE-LF1_HcVlokZoeSkPw59Aic453In2PYdNqA-kEprTKEOBqyA69XB46QT-2HrUHgwqthAs18d718Vtf91JsSuMvCgcQDKpC3Q84dh5fV5uMWuC_i4tKDmYLBdudU_0wUJEhVxwyqy4twO4NlmOWGKN_4PnhRItzDE7T2OpikQLJCLXMlixGnGydhiyRrRzQ1ZW-RO7th2HfwCyZzNuBfjI6pktXB6KZMlJlcRrUEXskZlU4A0kNI0zbAMOl4');"></div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Dr. A. Smith</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Senior Lecturer</p>
+</div>
+</div>
+<button class="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-all">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full bg-background-light dark:bg-background-dark overflow-y-auto">
+<header class="flex h-16 w-full items-center justify-between px-8 bg-white dark:bg-[#18232e] border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+<div class="flex flex-col justify-center">
+<h2 class="text-lg font-semibold text-slate-800 dark:text-white">Student List</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Manage and view details of students in your classes</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-64 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 py-2 pl-10 pr-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary text-slate-800 dark:text-white placeholder-slate-400 transition-all" placeholder="Search by name or ID..." type="text"/>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="hidden sm:block">Add Student</span>
+</button>
+</div>
+</header>
+<div class="p-6 md:p-8 max-w-7xl mx-auto w-full">
+<div class="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+<div class="relative">
+<select class="appearance-none bg-white dark:bg-[#18232e] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-2 pl-3 pr-10 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary cursor-pointer shadow-sm">
+<option>All Classes</option>
+<option>CS - Semester 1</option>
+<option>CS - Semester 3</option>
+<option>IT - Semester 2</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-[20px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-white dark:bg-[#18232e] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-2 pl-3 pr-10 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary cursor-pointer shadow-sm">
+<option>Status: All</option>
+<option>Active</option>
+<option>On Leave</option>
+<option>Inactive</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end sm:self-auto">
+<button class="flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#18232e] border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm font-medium shadow-sm">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>More Filters</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#18232e] border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm font-medium shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="hidden sm:inline">Export</span>
+</button>
+</div>
+</div>
+<div class="w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#18232e] shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-slate-600 dark:text-slate-400">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400 tracking-wider">
+<tr>
+<th class="px-6 py-4 min-w-[250px]">Student Name</th>
+<th class="px-6 py-4 min-w-[120px]">Roll No.</th>
+<th class="px-6 py-4 min-w-[150px]">Class / Section</th>
+<th class="px-6 py-4 min-w-[150px]">Contact</th>
+<th class="px-6 py-4 min-w-[100px]">Status</th>
+<th class="px-6 py-4 text-right min-w-[100px]">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 font-semibold text-sm">
+                                            SJ
+                                        </div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white">Sarah Johnson</p>
+<p class="text-xs text-slate-500 dark:text-slate-500">s.johnson@university.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-700 dark:text-slate-300">CS-2024-001</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-200 font-medium">B.Sc CS</span>
+<span class="text-xs text-slate-500">Semester 3 - Sec A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>+1 (555) 123-4567</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="Send Message">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple-100 text-purple-600 font-semibold text-sm">
+                                            MC
+                                        </div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white">Michael Chen</p>
+<p class="text-xs text-slate-500 dark:text-slate-500">m.chen@university.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-700 dark:text-slate-300">CS-2024-042</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-200 font-medium">B.Sc CS</span>
+<span class="text-xs text-slate-500">Semester 3 - Sec A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>+1 (555) 987-6543</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="Send Message">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600 font-semibold text-sm">
+                                            ED
+                                        </div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white">Emily Davis</p>
+<p class="text-xs text-slate-500 dark:text-slate-500">e.davis@university.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-700 dark:text-slate-300">IT-2024-015</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-200 font-medium">B.Tech IT</span>
+<span class="text-xs text-slate-500">Semester 2 - Sec B</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>+1 (555) 234-5678</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/20">
+                                        On Leave
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="Send Message">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink-100 text-pink-600 font-semibold text-sm">
+                                            JW
+                                        </div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white">James Wilson</p>
+<p class="text-xs text-slate-500 dark:text-slate-500">j.wilson@university.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-700 dark:text-slate-300">CS-2024-055</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-200 font-medium">B.Sc CS</span>
+<span class="text-xs text-slate-500">Semester 3 - Sec A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>+1 (555) 876-5432</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-500/10 dark:text-rose-400 dark:ring-rose-500/20">
+                                        Fees Due
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="Send Message">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-cyan-600 font-semibold text-sm">
+                                            AR
+                                        </div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white">Aisha Rahman</p>
+<p class="text-xs text-slate-500 dark:text-slate-500">a.rahman@university.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-slate-700 dark:text-slate-300">SE-2024-021</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-200 font-medium">B.Eng SE</span>
+<span class="text-xs text-slate-500">Semester 4 - Sec A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>+1 (555) 333-2211</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="Send Message">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#18232e] px-4 py-3 sm:px-6">
+<div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+<div>
+<p class="text-sm text-slate-700 dark:text-slate-400">
+                                Showing <span class="font-medium">1</span> to <span class="font-medium">5</span> of <span class="font-medium">48</span> results
+                            </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="isolate inline-flex -space-x-px rounded-md shadow-sm">
+<a class="relative inline-flex items-center rounded-l-md px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 focus:z-20 focus:outline-offset-0" href="#">
+<span class="sr-only">Previous</span>
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</a>
+<a aria-current="page" class="relative z-10 inline-flex items-center bg-primary px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="#">1</a>
+<a class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 dark:text-slate-300 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 focus:z-20 focus:outline-offset-0" href="#">2</a>
+<a class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 dark:text-slate-300 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 focus:z-20 focus:outline-offset-0" href="#">3</a>
+<a class="relative inline-flex items-center rounded-r-md px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 focus:z-20 focus:outline-offset-0" href="#">
+<span class="sr-only">Next</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+<div class="flex flex-1 justify-between sm:hidden">
+<a class="relative inline-flex items-center rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#18232e] px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800" href="#">Previous</a>
+<a class="relative ml-3 inline-flex items-center rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#18232e] px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800" href="#">Next</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

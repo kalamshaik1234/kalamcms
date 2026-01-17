@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Result Submission</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "primary-dark": "#1a6bbd",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "sidebar-light": "#ffffff",
+                        "sidebar-dark": "#18232e",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.sidebar-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #e2e8f0;
+            border-radius: 20px;
+        }
+        .dark .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }tr:hover input {
+            background-color: #fff;
+            border-color: #cbd5e1;
+        }
+        .dark tr:hover input {
+            background-color: #1e293b;
+            border-color: #475569;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<aside class="flex h-full w-72 flex-col bg-sidebar-light dark:bg-sidebar-dark border-r border-slate-200 dark:border-slate-800 shadow-[1px_0_20px_rgba(0,0,0,0.03)] z-20 transition-all duration-300">
+<div class="px-6 py-8 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center size-10 rounded-lg bg-primary text-white shadow-lg shadow-primary/30 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="University Logo showing an abstract shield or book icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqo3Q2Mf6HRIbFaAQM68EvopqYD-OMEgChA2dX43yrIsjUw0XUlzBg8uEI_kuUkNf9wfY0jxEc7XxK1GVs6xLNbI_YliqGZe3seefSH-o3Vjzvx25NW07NuYQox6QhVXBqkp28_krkOXum_CimlXGVZORFhjVqbf7vLw_wnBQNEq3C0wFgMeh5S8pB9rBcXbrs5KSkuTkLHWxO4b_PT2w8xYEHw4fqig25URrdJZ8G5guBDDDaaKsmvbFLjPTUA3KmS68E_1XNRu4');"></div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-semibold leading-tight tracking-tight">St. Lexend Univ.</h1>
+<span class="text-slate-500 dark:text-slate-400 text-xs font-normal">Faculty Portal</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto sidebar-scroll px-4 pb-4">
+<div class="flex flex-col gap-1">
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Main Menu</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">auto_stories</span>
+<span class="text-sm font-medium">My Subjects</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">calendar_month</span>
+<span class="text-sm font-medium">Attendance</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<div class="flex flex-col gap-1">
+<button class="group flex w-full items-center justify-between rounded-lg bg-primary/10 px-3 py-2.5 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[22px]" data-weight="fill">school</span>
+<span class="text-sm font-medium text-primary">Academics</span>
+</div>
+<span class="material-symbols-outlined text-primary/70 text-[20px]">expand_less</span>
+</button>
+<div class="flex flex-col gap-1 pl-3 relative ml-2.5 border-l border-primary/20">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">Lesson Plans</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">Assignments</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 bg-transparent text-primary relative" href="#">
+<div class="absolute -left-[14px] top-1/2 -translate-y-1/2 w-2 h-[2px] bg-primary"></div>
+<span class="text-sm font-medium">Result Submission</span>
+</a>
+</div>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">groups</span>
+<span class="text-sm font-medium">Students</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<div class="my-2 h-px w-full bg-slate-100 dark:bg-slate-800"></div>
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Account</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">notifications</span>
+<span class="text-sm font-medium">Notifications</span>
+</div>
+<span class="flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white shadow-sm">3</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</div>
+</button>
+</div>
+</nav>
+<div class="mt-auto px-4 pb-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="mb-4 flex items-center gap-3 px-2">
+<div class="size-9 rounded-full bg-slate-200 bg-center bg-cover border-2 border-white dark:border-slate-700 shadow-sm" data-alt="Portrait of a professor wearing glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBu49G1uiWD78zkg_PE-LF1_HcVlokZoeSkPw59Aic453In2PYdNqA-kEprTKEOBqyA69XB46QT-2HrUHgwqthAs18d718Vtf91JsSuMvCgcQDKpC3Q84dh5fV5uMWuC_i4tKDmYLBdudU_0wUJEhVxwyqy4twO4NlmOWGKN_4PnhRItzDE7T2OpikQLJCLXMlixGnGydhiyRrRzQ1ZW-RO7th2HfwCyZzNuBfjI6pktXB6KZMlJlcRrUEXskZlU4A0kNI0zbAMOl4');"></div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Dr. A. Smith</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Senior Lecturer</p>
+</div>
+</div>
+<button class="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-all">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full bg-background-light dark:bg-background-dark overflow-y-auto">
+<header class="flex h-16 w-full items-center justify-between px-8 bg-white dark:bg-[#18232e] border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-semibold text-slate-800 dark:text-white">Result Submission</h2>
+<div class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<nav class="flex text-sm text-slate-500 dark:text-slate-400">
+<span class="hover:text-primary cursor-pointer">Academics</span>
+<span class="mx-2">/</span>
+<span class="text-slate-800 dark:text-white font-medium">Results</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-64 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full rounded-full border-none bg-slate-100 dark:bg-slate-800 py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 text-slate-800 dark:text-white placeholder-slate-400" placeholder="Search students..." type="text"/>
+</div>
+</div>
+</header>
+<div class="p-6 md:p-8 flex flex-col gap-6 max-w-7xl mx-auto w-full">
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="relative flex flex-col justify-between p-5 rounded-xl bg-white dark:bg-[#18232e] shadow-md ring-2 ring-primary ring-offset-2 ring-offset-background-light dark:ring-offset-background-dark cursor-pointer transition-transform hover:-translate-y-1">
+<div class="absolute top-4 right-4">
+<span class="flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+</div>
+<div>
+<div class="mb-2 inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-900/30 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-300 ring-1 ring-inset ring-blue-700/10">Semester 5</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Web Development</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">CS-305 • Section A</p>
+</div>
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+<div class="flex -space-x-2">
+<div class="inline-block size-6 rounded-full bg-slate-200 ring-2 ring-white dark:ring-slate-800"></div>
+<div class="inline-block size-6 rounded-full bg-slate-300 ring-2 ring-white dark:ring-slate-800"></div>
+<div class="inline-block size-6 rounded-full bg-slate-400 ring-2 ring-white dark:ring-slate-800 text-[10px] flex items-center justify-center text-white">+42</div>
+</div>
+<span class="text-xs font-medium text-primary">In Progress</span>
+</div>
+</div>
+<div class="flex flex-col justify-between p-5 rounded-xl bg-white dark:bg-[#18232e] shadow-sm border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-primary/50 transition-all">
+<div>
+<div class="mb-2 inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400">Semester 3</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white opacity-90">Data Structures</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">CS-201 • Section B</p>
+</div>
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+<span class="text-xs text-slate-500 dark:text-slate-400">60 Students</span>
+<span class="text-xs font-medium text-green-600 dark:text-green-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Submitted
+                        </span>
+</div>
+</div>
+<div class="flex flex-col justify-between p-5 rounded-xl bg-white dark:bg-[#18232e] shadow-sm border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-primary/50 transition-all">
+<div>
+<div class="mb-2 inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400">Semester 7</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white opacity-90">Network Security</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">CS-410 • Section A</p>
+</div>
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+<span class="text-xs text-slate-500 dark:text-slate-400">35 Students</span>
+<span class="text-xs font-medium text-amber-600 dark:text-amber-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Pending
+                        </span>
+</div>
+</div>
+</section>
+<section class="flex flex-col bg-white dark:bg-[#18232e] rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-900/50">
+<div class="flex flex-col">
+<h3 class="text-base font-semibold text-slate-900 dark:text-white">Enter Marks: Web Development</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Final Exam • Winter 2024</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5">
+<span class="text-xs text-slate-500">Max Marks:</span>
+<span class="text-sm font-semibold text-slate-800 dark:text-white">100</span>
+</div>
+<div class="h-6 w-px bg-slate-300 dark:bg-slate-700"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+                            Import CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-16">#</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Student Details</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center w-28">Internal (40)</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center w-28">External (60)</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center w-24">Total</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center w-24">Grade</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right w-40">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-[#18232e]">
+<tr class="group transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">01</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold">JD</div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">John Doe</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Roll: 2024001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-20 text-center rounded border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:border-primary focus:ring-primary dark:text-white transition-all shadow-sm" max="40" type="number" value="35"/>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-20 text-center rounded border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:border-primary focus:ring-primary dark:text-white transition-all shadow-sm" max="60" type="number" value="52"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-slate-900 dark:text-white">87</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">A</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-xs text-slate-400 flex items-center justify-end gap-1"><span class="material-symbols-outlined text-[14px]">save</span> Saved</span>
+</td>
+</tr>
+<tr class="group transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">02</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xs font-bold">AS</div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Alice Smith</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Roll: 2024002</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-20 text-center rounded border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:border-primary focus:ring-primary dark:text-white transition-all shadow-sm" max="40" type="number" value="28"/>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-20 text-center rounded border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:border-primary focus:ring-primary dark:text-white transition-all shadow-sm" max="60" type="number" value="45"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-slate-900 dark:text-white">73</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-900/30 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-400 ring-1 ring-inset ring-blue-700/10">B+</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-xs text-slate-400 flex items-center justify-end gap-1"><span class="material-symbols-outlined text-[14px]">save</span> Saved</span>
+</td>
+</tr>
+<tr class="bg-blue-50/30 dark:bg-blue-900/10 border-l-2 border-l-primary">
+<td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">03</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-xs font-bold">RJ</div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Robert Johnson</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Roll: 2024003</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<input autofocus="" class="w-20 text-center rounded border-primary ring-1 ring-primary/20 bg-white dark:bg-slate-800 text-sm focus:border-primary focus:ring-primary dark:text-white transition-all shadow-sm" placeholder="0" type="number"/>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-20 text-center rounded border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:border-primary focus:ring-primary dark:text-white transition-all shadow-sm" placeholder="0" type="number"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-slate-400 dark:text-slate-600">-</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-slate-400 dark:text-slate-600">-</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-xs text-amber-500 flex items-center justify-end gap-1"><span class="material-symbols-outlined text-[14px]">edit</span> Editing</span>
+</td>
+</tr>
+<tr class="group transition-colors opacity-60">
+<td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">04</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs font-bold">EM</div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Emily Miles</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Roll: 2024004</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-20 text-center rounded border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm cursor-not-allowed" disabled="" type="number"/>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-20 text-center rounded border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm cursor-not-allowed" disabled="" type="number"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-slate-300 dark:text-slate-700">-</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-slate-300 dark:text-slate-700">-</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-xs text-slate-400">Waiting</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between sticky bottom-0">
+<div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="size-2 rounded-full bg-green-500"></span> Autosaved 2 mins ago
+                    </div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors">
+                            Save Draft
+                        </button>
+<button class="flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-primary hover:bg-primary-dark rounded-lg shadow-sm shadow-primary/30 transition-all transform active:scale-95">
+                            Review &amp; Finalize
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body></html>

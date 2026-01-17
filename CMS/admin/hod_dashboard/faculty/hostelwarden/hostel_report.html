@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hostel Analytics and Reports - University CMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "text-main": "#0f172a",
+                        "text-sub": "#64748b",
+                        "sidebar-hover": "#f1f5f9",
+                        "sidebar-active": "#e0f2fe"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+        .sidebar-item-active {
+            @apply bg-sidebar-active text-primary font-semibold;
+        }
+        .sidebar-icon-active {
+            @apply text-primary;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white h-screen flex overflow-hidden">
+<aside class="w-72 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark flex flex-col h-full z-20">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<div class="bg-center bg-no-repeat bg-cover size-7" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpMnU2Iz8efgtswwFEzxDfZ9LhHhT5NgUH7uIXKlAJTFDQu4r9hG9maEBtVmMnLvyL5mc3DToWZvUjtIqDz3Ys60EU2LMV3NBF-PrIokVLl0r3FOLTnNiL6qraR1p771Yvr9ArQTQCc0Zp9X8IH3AvRM0WTjpslkBsO0hMJjzYvgtxyg92IUkmS5ByD80C4sTK8Zh3CyUlCNEZ5Ex1C-QZZ5jlpwrAjzcw93YmIzJOM7og2xjwchI6Bw3TAyJ2WrhL1foEkmLYlig");'></div>
+</div>
+<div>
+<h1 class="text-base font-bold text-text-main dark:text-white leading-tight">University CMS</h1>
+<div class="flex items-center gap-1.5">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+<p class="text-[11px] font-bold uppercase tracking-wider text-primary">Warden Portal</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-6 pb-6">
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">General</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">grid_view</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Management</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">apartment</span>
+<span class="text-sm font-medium">Hostel Management</span>
+</a>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Records</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">groups</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Support</p>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">support_agent</span>
+<span class="text-sm font-medium">Complaints</span>
+</div>
+</a>
+</nav>
+</div>
+<div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">payments</span>
+<span class="text-sm font-medium">Fees</span>
+</a>
+<a class="sidebar-item-active flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">monitoring</span>
+<span class="text-sm">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="text-sm font-semibold">Logout</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="h-16 flex items-center justify-between px-8 bg-surface-light dark:bg-surface-dark border-b border-slate-200 dark:border-slate-800 z-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden sm:flex items-center gap-3">
+<h2 class="text-sm font-semibold text-text-sub">Management / <span class="text-text-main dark:text-white">Reports &amp; Analytics</span></h2>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-900/50 rounded-full px-4 py-1.5 w-72 border border-transparent focus-within:border-primary/30 focus-within:bg-white transition-all">
+<span class="material-symbols-outlined text-text-sub text-[20px]">search</span>
+<input class="bg-transparent border-none outline-none text-sm ml-2 w-full text-text-main dark:text-white placeholder-text-sub focus:ring-0 p-0" placeholder="Search reports..." type="text"/>
+</div>
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-text-sub transition-colors relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-800"></span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden lg:block">
+<p class="text-xs font-bold text-text-main dark:text-white leading-none">Prof. Johnathan</p>
+<p class="text-[10px] text-text-sub mt-1">Hostel Warden</p>
+</div>
+<div class="size-9 rounded-full bg-cover bg-center ring-2 ring-primary/10" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDME3QSueb_SZ0s2wqWA9MP7UHyuRMUPo6fp6ZaKl7PI-D3P6OFJsWvyRe49Ze_XcehITjOhMEa35foO4hmf9zc22YD10vh5HxrNYhOStzylZ9V2IkKptlfNE7UWJkqm2SwSsp-MsG_1hfRzMoVvH1y31Dq8PjoxzBYs-9g4Lz3673DQgRHr0cK-YCG3F5SHwSWC-R5_c7zQsQsA3mYxDUVlh8frTD9qU-5psw3ux0RjTTQcc3GPlQcmAErSByoGbZ0A4GFs99DqAY');"></div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-7xl mx-auto flex flex-col gap-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-extrabold text-text-main dark:text-white tracking-tight">Hostel Analytics and Reports</h1>
+<p class="text-text-sub dark:text-slate-400 text-sm">Generate, schedule and download comprehensive hostel operational reports.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-text-main dark:text-slate-200 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                        Recent Downloads
+                    </button>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-600 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">settings_suggest</span>
+                        Auto-Schedule
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">bed</span>
+</div>
+<div>
+<h3 class="font-bold text-text-main dark:text-white">Occupancy Report</h3>
+<p class="text-[11px] text-text-sub font-medium uppercase tracking-wider">Demographics &amp; Vacancy</p>
+</div>
+</div>
+<div class="space-y-4 mb-6 flex-1">
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">From Date</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">To Date</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Select Block</label>
+<select class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary">
+<option>All Blocks</option>
+<option>Block A - Boys</option>
+<option>Block B - Girls</option>
+<option>Block C - International</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-slate-100 dark:bg-slate-800 text-text-main dark:text-slate-300 font-bold text-sm py-2.5 rounded-xl hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform">download_for_offline</span>
+                        Generate PDF
+                    </button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-12 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">nightlight</span>
+</div>
+<div>
+<h3 class="font-bold text-text-main dark:text-white">Night Attendance</h3>
+<p class="text-[11px] text-text-sub font-medium uppercase tracking-wider">In/Out Logs &amp; Absence</p>
+</div>
+</div>
+<div class="space-y-4 mb-6 flex-1">
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Start Date</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">End Date</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Filter by Status</label>
+<select class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary">
+<option>All Students</option>
+<option>Absentees Only</option>
+<option>Late In-Logs</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-slate-100 dark:bg-slate-800 text-text-main dark:text-slate-300 font-bold text-sm py-2.5 rounded-xl hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform">description</span>
+                        Excel Sheet
+                    </button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-12 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">report_problem</span>
+</div>
+<div>
+<h3 class="font-bold text-text-main dark:text-white">Complaint History</h3>
+<p class="text-[11px] text-text-sub font-medium uppercase tracking-wider">Resolution Times &amp; Trends</p>
+</div>
+</div>
+<div class="space-y-4 mb-6 flex-1">
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Period Start</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Period End</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Category</label>
+<select class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary">
+<option>All Categories</option>
+<option>Maintenance</option>
+<option>Discipline</option>
+<option>Security</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-slate-100 dark:bg-slate-800 text-text-main dark:text-slate-300 font-bold text-sm py-2.5 rounded-xl hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform">analytics</span>
+                        Full Analysis
+                    </button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-12 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">engineering</span>
+</div>
+<div>
+<h3 class="font-bold text-text-main dark:text-white">Maintenance Log</h3>
+<p class="text-[11px] text-text-sub font-medium uppercase tracking-wider">Asset Health &amp; Costs</p>
+</div>
+</div>
+<div class="space-y-4 mb-6 flex-1">
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">From</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">To</label>
+<input class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Inventory Type</label>
+<select class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-xs p-2 focus:ring-primary">
+<option>Electrical</option>
+<option>Plumbing</option>
+<option>Furniture</option>
+<option>Structural</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-slate-100 dark:bg-slate-800 text-text-main dark:text-slate-300 font-bold text-sm py-2.5 rounded-xl hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform">summarize</span>
+                        Get Summary
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+<div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/30">
+<h3 class="font-bold text-text-main dark:text-white">Recent Report Activities</h3>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-600 dark:bg-blue-900/30">Weekly View</span>
+</div>
+</div>
+<div class="p-6">
+<div class="space-y-6">
+<div class="flex gap-4 items-start border-l-2 border-primary pl-4 relative">
+<div class="size-2 rounded-full bg-primary absolute -left-[5px] top-1"></div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold text-text-main dark:text-white">Monthly Occupancy Report Generated</p>
+<span class="text-[10px] text-text-sub">Today, 09:45 AM</span>
+</div>
+<p class="text-xs text-text-sub mt-1">Status: Success • PDF format • 12.4 MB</p>
+<div class="mt-3 flex gap-2">
+<button class="text-[11px] font-bold text-primary hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">visibility</span> View
+                                        </button>
+<button class="text-[11px] font-bold text-text-sub hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">share</span> Share
+                                        </button>
+</div>
+</div>
+</div>
+<div class="flex gap-4 items-start border-l-2 border-slate-200 dark:border-slate-800 pl-4 relative">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold text-text-main dark:text-white">Scheduled: Night Attendance Export</p>
+<span class="text-[10px] text-text-sub">Yesterday, 11:30 PM</span>
+</div>
+<p class="text-xs text-text-sub mt-1">Status: Auto-archived • CSV format • 1.2 MB</p>
+</div>
+</div>
+<div class="flex gap-4 items-start border-l-2 border-slate-200 dark:border-slate-800 pl-4 relative">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold text-text-main dark:text-white">Maintenance Cost Audit - FY2023</p>
+<span class="text-[10px] text-text-sub">Oct 12, 2023</span>
+</div>
+<p class="text-xs text-text-sub mt-1">Status: Restricted Access • Generated by: Admin</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-primary/5 dark:bg-primary/10 border border-primary/10 rounded-2xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">auto_graph</span>
+<h3 class="font-bold text-text-main dark:text-white">Quick Statistics</h3>
+</div>
+<div class="space-y-4">
+<div class="bg-white dark:bg-surface-dark p-3 rounded-xl border border-slate-100 dark:border-slate-800 flex justify-between items-center shadow-sm">
+<span class="text-xs text-text-sub">Avg Resolution Time</span>
+<span class="text-sm font-bold text-text-main dark:text-white">4.2 Hrs</span>
+</div>
+<div class="bg-white dark:bg-surface-dark p-3 rounded-xl border border-slate-100 dark:border-slate-800 flex justify-between items-center shadow-sm">
+<span class="text-xs text-text-sub">Room Turnover Rate</span>
+<span class="text-sm font-bold text-green-600">8.1%</span>
+</div>
+<div class="bg-white dark:bg-surface-dark p-3 rounded-xl border border-slate-100 dark:border-slate-800 flex justify-between items-center shadow-sm">
+<span class="text-xs text-text-sub">Student Satisfaction</span>
+<span class="text-sm font-bold text-yellow-500">4.8/5.0</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+<h3 class="font-bold text-text-main dark:text-white mb-4">Export Preferences</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 cursor-pointer">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="text-xs font-bold text-text-main dark:text-white leading-none">Include Student Photos</p>
+<p class="text-[10px] text-text-sub mt-1">Increase file size</p>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 cursor-pointer">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="text-xs font-bold text-text-main dark:text-white leading-none">Watermark PDF</p>
+<p class="text-[10px] text-text-sub mt-1">Official University Logo</p>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

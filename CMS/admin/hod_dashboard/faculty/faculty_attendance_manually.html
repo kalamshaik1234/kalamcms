@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Manual Attendance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "sidebar-light": "#ffffff",
+                        "sidebar-dark": "#18232e",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.sidebar-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #e2e8f0;
+            border-radius: 20px;
+        }
+        .dark .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }.attendance-radio:checked + div {
+            border-color: transparent;
+            font-weight: 600;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        .attendance-radio[value="present"]:checked + div {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+        .dark .attendance-radio[value="present"]:checked + div {
+            background-color: rgba(22, 163, 74, 0.2);
+            color: #4ade80;
+        }
+        .attendance-radio[value="absent"]:checked + div {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+        .dark .attendance-radio[value="absent"]:checked + div {
+            background-color: rgba(220, 38, 38, 0.2);
+            color: #f87171;
+        }
+        .attendance-radio[value="late"]:checked + div {
+            background-color: #fef3c7;
+            color: #b45309;
+        }
+        .dark .attendance-radio[value="late"]:checked + div {
+            background-color: rgba(217, 119, 6, 0.2);
+            color: #fbbf24;
+        }
+        .attendance-radio[value="leave"]:checked + div {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        .dark .attendance-radio[value="leave"]:checked + div {
+            background-color: rgba(2, 132, 199, 0.2);
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<aside class="flex h-full w-72 flex-col bg-sidebar-light dark:bg-sidebar-dark border-r border-slate-200 dark:border-slate-800 shadow-[1px_0_20px_rgba(0,0,0,0.03)] z-20 hidden lg:flex">
+<div class="px-6 py-8 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center size-10 rounded-lg bg-primary text-white shadow-lg shadow-primary/30 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="University Logo showing an abstract shield or book icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqo3Q2Mf6HRIbFaAQM68EvopqYD-OMEgChA2dX43yrIsjUw0XUlzBg8uEI_kuUkNf9wfY0jxEc7XxK1GVs6xLNbI_YliqGZe3seefSH-o3Vjzvx25NW07NuYQox6QhVXBqkp28_krkOXum_CimlXGVZORFhjVqbf7vLw_wnBQNEq3C0wFgMeh5S8pB9rBcXbrs5KSkuTkLHWxO4b_PT2w8xYEHw4fqig25URrdJZ8G5guBDDDaaKsmvbFLjPTUA3KmS68E_1XNRu4');"></div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-semibold leading-tight tracking-tight">St. Lexend Univ.</h1>
+<span class="text-slate-500 dark:text-slate-400 text-xs font-normal">Faculty Portal</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto sidebar-scroll px-4 pb-4">
+<div class="flex flex-col gap-1">
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Main Menu</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">auto_stories</span>
+<span class="text-sm font-medium">My Subjects</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<div class="flex flex-col gap-1">
+<button class="group flex w-full items-center justify-between rounded-lg bg-primary/10 px-3 py-2.5 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[22px]" data-weight="fill">calendar_month</span>
+<span class="text-sm font-medium text-primary">Attendance</span>
+</div>
+<span class="material-symbols-outlined text-primary/70 text-[20px]">expand_less</span>
+</button>
+<div class="flex flex-col gap-1 pl-3 relative ml-2.5 border-l border-primary/20">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 bg-transparent text-primary relative" href="#">
+<div class="absolute -left-[14px] top-1/2 -translate-y-1/2 w-2 h-[2px] bg-primary"></div>
+<span class="text-sm font-medium">Manual Entry</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">View History</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">Reports</span>
+</a>
+</div>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">school</span>
+<span class="text-sm font-medium">Academics</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">groups</span>
+<span class="text-sm font-medium">Students</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<div class="my-2 h-px w-full bg-slate-100 dark:bg-slate-800"></div>
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Account</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">notifications</span>
+<span class="text-sm font-medium">Notifications</span>
+</div>
+<span class="flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white shadow-sm">3</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</div>
+</button>
+</div>
+</nav>
+<div class="mt-auto px-4 pb-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="mb-4 flex items-center gap-3 px-2">
+<div class="size-9 rounded-full bg-slate-200 bg-center bg-cover border-2 border-white dark:border-slate-700 shadow-sm" data-alt="Portrait of a professor wearing glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBu49G1uiWD78zkg_PE-LF1_HcVlokZoeSkPw59Aic453In2PYdNqA-kEprTKEOBqyA69XB46QT-2HrUHgwqthAs18d718Vtf91JsSuMvCgcQDKpC3Q84dh5fV5uMWuC_i4tKDmYLBdudU_0wUJEhVxwyqy4twO4NlmOWGKN_4PnhRItzDE7T2OpikQLJCLXMlixGnGydhiyRrRzQ1ZW-RO7th2HfwCyZzNuBfjI6pktXB6KZMlJlcRrUEXskZlU4A0kNI0zbAMOl4');"></div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Dr. A. Smith</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Senior Lecturer</p>
+</div>
+</div>
+<button class="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-all">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full bg-background-light dark:bg-background-dark overflow-y-auto">
+<header class="flex h-16 w-full items-center justify-between px-6 lg:px-8 bg-white dark:bg-[#18232e] border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<button class="lg:hidden text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-lg font-semibold text-slate-800 dark:text-white">Manual Attendance</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden sm:block">
+<p class="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Current Session</p>
+<p class="text-sm font-medium text-slate-800 dark:text-white">Fall 2023 - Sem 1</p>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<div class="p-6 lg:p-8 max-w-7xl mx-auto w-full">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white dark:bg-[#18232e] p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="col-span-1 md:col-span-2">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide">Course &amp; Class</label>
+<div class="relative">
+<select class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 py-2.5 pl-3 pr-10 text-sm focus:border-primary focus:ring-primary dark:text-white">
+<option>CS301 - Data Structures (Class A)</option>
+<option>CS302 - Algorithms (Class B)</option>
+<option>SE401 - Software Engineering (Class A)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide">Date</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 py-2.5 px-3 text-sm focus:border-primary focus:ring-primary dark:text-white [color-scheme:light] dark:[color-scheme:dark]" type="date" value="2023-10-24"/>
+</div>
+</div>
+<div class="flex items-end">
+<button class="w-full bg-primary hover:bg-blue-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Load Roster</span>
+</button>
+</div>
+</div>
+<div class="bg-white dark:bg-[#18232e] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+<div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="text-base font-semibold text-slate-800 dark:text-white">Student Roster</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">CS301 • 24th Oct 2023 • 09:00 AM - 10:30 AM</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-xs font-medium text-primary hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 px-3 py-1.5 rounded-md transition-colors border border-transparent hover:border-blue-100 dark:hover:border-blue-800">
+                            Mark All Present
+                        </button>
+<button class="text-xs font-medium text-slate-500 hover:text-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 px-3 py-1.5 rounded-md transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                            Clear All
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-1/4">Student Details</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center w-2/5">Attendance Status</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-1/3">Remarks</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200 bg-center bg-cover border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDqxecCEwYuJYYK440549Mb91kdfj5m_Vma_GhT06shT6g9c9Vg_S_16cyYbSH4hQUUR2OBkvOkuYFOC4vbS0St0lWbSg-mx9VkwxQblwexzcm6deF4JlKy-wXU3SHO2QnAAUQjEfjbGySnzGAJln216sREyet2tbFOf07zdurqYsoND-NiHWF5eEMear7p0dt6r7CumiG_KqgP7Cs2esikCtXAdQwjGt1McGxPt400amOJ5dwnaZHYOJlleG2x9Nm_d8Ff8qnH0E');"></div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Eleanor Pena</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: 2023001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center justify-center gap-2">
+<label class="cursor-pointer relative">
+<input checked="" class="attendance-radio sr-only" name="student_1" type="radio" value="present"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Present">P</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_1" type="radio" value="absent"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Absent">A</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_1" type="radio" value="late"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Late">L</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_1" type="radio" value="leave"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="On Leave">OD</div>
+</label>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<input class="w-full bg-transparent border-0 border-b border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-0 p-0 pb-1 text-sm text-slate-600 dark:text-slate-300 placeholder:text-slate-400 group-hover:border-slate-300 dark:group-hover:border-slate-600 transition-colors" placeholder="Add note..." type="text"/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200 bg-center bg-cover border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-_7ZeRWLgbOSkGLmgjRbn89bd_V-sx3jUl7uZUYIKZp3_ihzcjZCkZ8i8ZZzjHMzjfRhQqXrcpqI8zf3dCSpoIw_MbBqW2LkFsobbzEFn7IU3QxQF4Nvhwj1QXZ0rdtThqX2DKHN3DhM_ytVAosWH0TriIrz8nIx0CRJlcxQ0_X7rEy-XinlS5Lfp_I4dsRuW6xn7bUDTLNnuvi8seP6AQORrUoofDeUahWZqiZN9_R6Ltm1m72NB68MOz9TP8V7VPIE2eO35QcQ');"></div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Cameron Williamson</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: 2023002</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center justify-center gap-2">
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_2" type="radio" value="present"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Present">P</div>
+</label>
+<label class="cursor-pointer relative">
+<input checked="" class="attendance-radio sr-only" name="student_2" type="radio" value="absent"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Absent">A</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_2" type="radio" value="late"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Late">L</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_2" type="radio" value="leave"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="On Leave">OD</div>
+</label>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<input class="w-full bg-transparent border-0 border-b border-red-200 dark:border-red-900 focus:border-red-500 focus:ring-0 p-0 pb-1 text-sm text-red-600 dark:text-red-400 placeholder:text-slate-400 transition-colors" type="text" value="Medical Leave informed"/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200 bg-center bg-cover border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6buhSNpvEALUTR5oPsChVdAkw2ZVANmMl3lbQ4ZvSSfbC39AQKPiAYKsKQ5fRDQNDSzcOICAOH5c_JzFTUuN_-ccKlabz9xV7WnN0R3RFLyJQAKZSRMs-2f7VFHD6EOQEyOTN2FWFtLBJ9fg6__c6USxFr05h7qWGoDJJOUPBXvFF4b4YIZamtCG0qOXFSHC38bS7cOHgHYOMsQSL-SeDG0oRhLaTsLxGl161O-w7CwOhbQOAsKgK1lZzGHXgJ6Rhfuv6RXSe-RI');"></div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Brooklyn Simmons</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: 2023003</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center justify-center gap-2">
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_3" type="radio" value="present"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Present">P</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_3" type="radio" value="absent"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Absent">A</div>
+</label>
+<label class="cursor-pointer relative">
+<input checked="" class="attendance-radio sr-only" name="student_3" type="radio" value="late"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Late">L</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_3" type="radio" value="leave"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="On Leave">OD</div>
+</label>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<input class="w-full bg-transparent border-0 border-b border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-0 p-0 pb-1 text-sm text-slate-600 dark:text-slate-300 placeholder:text-slate-400 group-hover:border-slate-300 dark:group-hover:border-slate-600 transition-colors" placeholder="Add note..." type="text"/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200 bg-center bg-cover border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCK29dBzOkAj5bfdhomAFt120OMxZeUivNtaGtNuOduIyi81mUA_4ijq9Rnqo3VPSakFaTTC9JfvObXB8cJP5MeX4b4bTNPMSJppZKb3GyQzgKbpReD9sYDuhyEdnVnLHFJqml2OLyorbj7nl4e_aE4Ta8QO4Poh5Yl6tpoM6Ac8WwoC7dH4QZeO8YGSn8-QG4rPEQhfhZPaw5mJyHedc47RNaUg9VrJby6nK_JAKYotXc9C4mjm7Boi6G2PVmHR-_ZJCY8RIdnr3I');"></div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Jacob Jones</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: 2023004</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center justify-center gap-2">
+<label class="cursor-pointer relative">
+<input checked="" class="attendance-radio sr-only" name="student_4" type="radio" value="present"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Present">P</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_4" type="radio" value="absent"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Absent">A</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_4" type="radio" value="late"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Late">L</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_4" type="radio" value="leave"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="On Leave">OD</div>
+</label>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<input class="w-full bg-transparent border-0 border-b border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-0 p-0 pb-1 text-sm text-slate-600 dark:text-slate-300 placeholder:text-slate-400 group-hover:border-slate-300 dark:group-hover:border-slate-600 transition-colors" placeholder="Add note..." type="text"/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200 bg-center bg-cover border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkz1odt8VnNOT7_-MwH-CZIg0u7wue2IXNKLcq_V_CqcjRb_pjH79mNMxWOs91aiEDvJaHKgqSfnc4gfD4ic7Uk2yJo5cQgDFrdB9y_e8rJXfWlnIEdwE4ZtL6y_05DFszuoX7_21SVAGiu3puvIiViqmKNHbeHt8oSJLF9vymHSiIl_T2_Q8ycPIcJ2HA43IZMdLGfWRVFsbtWHyxtxys2Pw1ayKwiY016g6iwE-6v3eqBe_B99rk6TpLwZDznUbaEVhkGblFqzg');"></div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Guy Hawkins</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: 2023005</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center justify-center gap-2">
+<label class="cursor-pointer relative">
+<input checked="" class="attendance-radio sr-only" name="student_5" type="radio" value="present"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Present">P</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_5" type="radio" value="absent"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Absent">A</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_5" type="radio" value="late"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="Late">L</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="attendance-radio sr-only" name="student_5" type="radio" value="leave"/>
+<div class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-xs font-medium" title="On Leave">OD</div>
+</label>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<input class="w-full bg-transparent border-0 border-b border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-0 p-0 pb-1 text-sm text-slate-600 dark:text-slate-300 placeholder:text-slate-400 group-hover:border-slate-300 dark:group-hover:border-slate-600 transition-colors" placeholder="Add note..." type="text"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-[#18232e] rounded-b-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400">
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-green-500"></span>
+<span>Present: 3</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-red-500"></span>
+<span>Absent: 1</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-amber-400"></span>
+<span>Late: 1</span>
+</div>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm">Cancel</button>
+<button class="flex-1 sm:flex-none px-6 py-2.5 rounded-lg bg-primary text-white font-medium hover:bg-blue-600 transition-colors shadow-lg shadow-primary/25 text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                            Save Attendance
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

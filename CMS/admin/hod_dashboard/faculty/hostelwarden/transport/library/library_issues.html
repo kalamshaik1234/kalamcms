@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Librarian Issue/Return UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-gray-100 font-display overflow-hidden">
+<div class="flex h-screen w-full flex-row">
+<aside class="w-72 bg-white dark:bg-[#1a2632] border-r border-[#e5e7eb] dark:border-gray-800 flex flex-col hidden md:flex z-20 shadow-sm">
+<div class="p-5 flex items-center gap-3 border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-3xl">local_library</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-tight tracking-tight">CMS Library</h1>
+<p class="text-[#617589] dark:text-gray-400 text-xs font-medium">Librarian Panel</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-blue-400 group transition-colors" href="#">
+<span class="material-symbols-outlined fill-1">swap_horiz</span>
+<span class="text-sm font-semibold">Issue &amp; Return</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-sm font-medium">Book Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Borrowers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-[#e5e7eb] dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-gray-200 dark:border-gray-700" data-alt="Portrait of a female librarian smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuApzgg6VHbfrvw8oOsuaTcoj9BPyQxBciOgiRIzFzsxk-H3vm3MF7BatHcReRl2jIMnz14CsDcLaBFev418TNSYCXiCyBu88Yzol5eKjdBwClDTenMbMc8dNesoFmBoPUruj1gM6HoxhLb6RughsbRdKvDqCPB_YjvVyk9Ics8anU-Ik2ZzUNm44f0Y605XfoOzrbfk-a7xFMADSgNDxm_azZ_KDfatqJAv-87Uj7vjXrhWviDNNeIFMJJMf5T3vqA3HLFeBuvOldU");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-[#111418] dark:text-white">Sarah Jenkins</p>
+<p class="text-xs text-[#617589] dark:text-gray-400">Head Librarian</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full relative overflow-hidden">
+<header class="h-16 bg-white dark:bg-[#1a2632] border-b border-[#e5e7eb] dark:border-gray-800 flex items-center justify-between px-6 md:px-8 z-10 shrink-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Issue &amp; Return Management</h2>
+</div>
+<div class="flex items-center gap-4 md:gap-6">
+<div class="hidden md:flex relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#617589] text-[20px]">search</span>
+</div>
+<input class="block w-64 pl-10 pr-3 py-2 border-none rounded-lg leading-5 bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white placeholder-[#617589] focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm transition-all" placeholder="Quick search transactions..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-gray-700"></span>
+</button>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-6 md:p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm p-6 flex flex-col h-full">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-gray-800">
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-2xl">add_circle</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">Issue Book</h3>
+<p class="text-sm text-[#617589] dark:text-gray-400">Assign a new book to a student</p>
+</div>
+</div>
+<form class="flex flex-col gap-5 h-full">
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-[#111418] dark:text-gray-200">Student ID or Name</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#617589] text-[20px]">person_search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 text-[#111418] dark:text-white placeholder-[#617589] focus:ring-2 focus:ring-primary focus:border-transparent transition-all sm:text-sm" placeholder="Enter student details..." type="text"/>
+</div>
+<div class="hidden absolute z-10 mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm">
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-[#111418] dark:text-gray-200">Book ISBN or Title</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#617589] text-[20px]">menu_book</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 text-[#111418] dark:text-white placeholder-[#617589] focus:ring-2 focus:ring-primary focus:border-transparent transition-all sm:text-sm" placeholder="Scan ISBN or type title..." type="text"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-[#617589] hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-[#111418] dark:text-gray-200">Duration</label>
+<select class="block w-full py-2.5 px-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 text-[#111418] dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm">
+<option>7 Days</option>
+<option selected="">14 Days</option>
+<option>30 Days</option>
+<option>Semester</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-[#111418] dark:text-gray-200">Due Date</label>
+<input class="block w-full py-2.5 px-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 text-[#111418] dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm" type="date" value="2023-06-15"/>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800">
+<div class="flex gap-3 bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-100 dark:border-blue-900/30">
+<div class="w-12 h-16 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvqsJzqSUcPE5gJw-ZZ8Y403QNISThBq7Jsyu8D-zBYMoXTqZ8ua5_k_5CTeyH4YsgKx2-7gvJhZ7-GOGyfp88pEDjEkKVFwD1i3XObrEVhV-i5OtWyddir2xQc6mxoDZm6KIab-ME0oNsll5UAYdFEvnoYNcotN_ewsnPPhQCC_2ENzXI5UQofE8yu8AWf-_kOQPC3yZD2UgZj49zz-6b9ZsBjDLlOVWXM6RbEUs6kDC2nZT02_9qSdSwawdUu1FMhjlWZDBOaoI');"></div>
+<div class="flex flex-col justify-center">
+<p class="text-sm font-bold text-[#111418] dark:text-white line-clamp-1">Modern Physics</p>
+<p class="text-xs text-[#617589] dark:text-gray-400">By Arthur Beiser • Available: 4</p>
+<p class="text-xs text-primary font-medium mt-1">Ready to Issue</p>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white font-semibold py-2.5 px-4 rounded-lg shadow-sm transition-all focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined">check</span>
+                                Confirm Issue
+                            </button>
+</form>
+</div>
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm p-6 flex flex-col h-full">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-gray-800">
+<div class="bg-green-100 dark:bg-green-900/30 p-2 rounded-lg text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-2xl">keyboard_return</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">Process Return</h3>
+<p class="text-sm text-[#617589] dark:text-gray-400">Mark books as returned by student</p>
+</div>
+</div>
+<div class="flex flex-col gap-5 h-full">
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-[#111418] dark:text-gray-200">Find Issued Book</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#617589] text-[20px]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 text-[#111418] dark:text-white placeholder-[#617589] focus:ring-2 focus:ring-primary focus:border-transparent transition-all sm:text-sm" placeholder="Enter Student ID or Book ISBN..." type="text"/>
+</div>
+<button class="px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-[#111418] dark:text-white rounded-lg text-sm font-medium transition-colors">Search</button>
+</div>
+</div>
+<div class="flex-1 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden bg-gray-50/50 dark:bg-gray-800/30">
+<div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a2632] flex justify-between items-center">
+<span class="text-sm font-semibold text-[#617589] dark:text-gray-400">Search Result</span>
+<span class="text-xs font-medium px-2 py-1 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300 rounded">Overdue by 2 days</span>
+</div>
+<div class="p-4 flex gap-4">
+<div class="w-16 h-24 bg-gray-200 dark:bg-gray-700 rounded-md overflow-hidden bg-cover bg-center shrink-0 shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAO-mxD6_i7wM_bTHrZnRd4i8NOgzL0S2_OidNVXqhHRq3IJSJAN9GDuN2bGeYxpFc_6ViChKP0dmpSOU_sh8jQmTrgIAPFfNkzM1s_d1MCbYy2bFTMghS7c92G9M-ZYHUG2qRk4M9pHhFQRA2WXRPaulJyRzOA-IITgR1Ypz4dzVmikESK4uk-Y-cTLeBy17RGgx4mxu4MnlXNozum4rYzPhoNgS_W1tNzhbSWRRqKAErFWMLvDNvgDA_KGDgfJtaHo4nKsqtSO44');"></div>
+<div class="flex flex-col flex-1 gap-1">
+<h4 class="text-base font-bold text-[#111418] dark:text-white">Universal History</h4>
+<p class="text-sm text-[#617589] dark:text-gray-400">Borrowed by: <span class="font-medium text-[#111418] dark:text-gray-200">Nathan Drake (ST-2023-089)</span></p>
+<p class="text-sm text-[#617589] dark:text-gray-400">Due Date: <span class="font-medium text-red-600 dark:text-red-400">May 04, 2023</span></p>
+<div class="mt-2 flex items-center gap-2">
+<label class="flex items-center gap-2 text-sm text-[#111418] dark:text-gray-200 cursor-pointer select-none">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+<span>Collect Late Fine ($2.00)</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-auto">
+<button class="flex items-center justify-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-[#111418] dark:text-white font-semibold py-2.5 px-4 rounded-lg shadow-sm transition-all" type="button">
+                                    Cancel
+                                </button>
+<button class="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 px-4 rounded-lg shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined">done_all</span>
+                                    Mark Returned
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-[#dbe0e6] dark:border-gray-800 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#617589] dark:text-gray-400">history</span>
+<h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Today's Transactions</h3>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-medium bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">Export Log</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-[#617589] dark:text-gray-400 uppercase bg-[#f6f7f8] dark:bg-gray-900/50">
+<tr>
+<th class="px-6 py-3 font-medium" scope="col">Transaction ID</th>
+<th class="px-6 py-3 font-medium" scope="col">Action</th>
+<th class="px-6 py-3 font-medium" scope="col">Book</th>
+<th class="px-6 py-3 font-medium" scope="col">Student</th>
+<th class="px-6 py-3 font-medium" scope="col">Time</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe0e6] dark:divide-gray-800">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-[#617589] dark:text-gray-400">#TRX-8902</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-green-700 dark:text-green-400 font-medium text-xs bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span> Return
+                                        </span>
+</td>
+<td class="px-6 py-4 font-medium text-[#111418] dark:text-white">Clean Code</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">John Doe</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">10:42 AM</td>
+<td class="px-6 py-4 text-right">
+<span class="text-green-600 dark:text-green-400 flex items-center justify-end gap-1 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Completed
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-[#617589] dark:text-gray-400">#TRX-8901</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 font-medium text-xs bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span> Issue
+                                        </span>
+</td>
+<td class="px-6 py-4 font-medium text-[#111418] dark:text-white">Intro to Algorithms</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">Alice Smith</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">09:15 AM</td>
+<td class="px-6 py-4 text-right">
+<span class="text-green-600 dark:text-green-400 flex items-center justify-end gap-1 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Completed
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-[#617589] dark:text-gray-400">#TRX-8900</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 font-medium text-xs bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span> Issue
+                                        </span>
+</td>
+<td class="px-6 py-4 font-medium text-[#111418] dark:text-white">Design Patterns</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">Mike Ross</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">09:05 AM</td>
+<td class="px-6 py-4 text-right">
+<span class="text-green-600 dark:text-green-400 flex items-center justify-end gap-1 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Completed
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

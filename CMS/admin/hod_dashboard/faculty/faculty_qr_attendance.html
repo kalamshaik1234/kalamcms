@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty QR Code Attendance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "sidebar-light": "#ffffff",
+                        "sidebar-dark": "#18232e",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #e2e8f0;
+            border-radius: 20px;
+        }
+        .dark .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<aside class="flex h-full w-72 flex-col bg-sidebar-light dark:bg-sidebar-dark border-r border-slate-200 dark:border-slate-800 shadow-[1px_0_20px_rgba(0,0,0,0.03)] z-20 transition-all duration-300">
+<div class="px-6 py-8 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center size-10 rounded-lg bg-primary text-white shadow-lg shadow-primary/30 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="University Logo showing an abstract shield or book icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqo3Q2Mf6HRIbFaAQM68EvopqYD-OMEgChA2dX43yrIsjUw0XUlzBg8uEI_kuUkNf9wfY0jxEc7XxK1GVs6xLNbI_YliqGZe3seefSH-o3Vjzvx25NW07NuYQox6QhVXBqkp28_krkOXum_CimlXGVZORFhjVqbf7vLw_wnBQNEq3C0wFgMeh5S8pB9rBcXbrs5KSkuTkLHWxO4b_PT2w8xYEHw4fqig25URrdJZ8G5guBDDDaaKsmvbFLjPTUA3KmS68E_1XNRu4');"></div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-semibold leading-tight tracking-tight">St. Lexend Univ.</h1>
+<span class="text-slate-500 dark:text-slate-400 text-xs font-normal">Faculty Portal</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scroll px-4 pb-4">
+<div class="flex flex-col gap-1">
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Main Menu</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">auto_stories</span>
+<span class="text-sm font-medium">My Subjects</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<div class="flex flex-col gap-1">
+<button class="group flex w-full items-center justify-between rounded-lg bg-primary/10 px-3 py-2.5 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[22px]" data-weight="fill">calendar_month</span>
+<span class="text-sm font-medium text-primary">Attendance</span>
+</div>
+<span class="material-symbols-outlined text-primary/70 text-[20px]">expand_less</span>
+</button>
+<div class="flex flex-col gap-1 pl-3 relative ml-2.5 border-l border-primary/20">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 bg-transparent text-primary relative" href="#">
+<div class="absolute -left-[14px] top-1/2 -translate-y-1/2 w-2 h-[2px] bg-primary"></div>
+<span class="text-sm font-medium">QR Session</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">Manual Entry</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="text-sm font-normal">History</span>
+</a>
+</div>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">school</span>
+<span class="text-sm font-medium">Academics</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">groups</span>
+<span class="text-sm font-medium">Students</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+</button>
+<div class="my-2 h-px w-full bg-slate-100 dark:bg-slate-800"></div>
+<div class="px-3 pb-2 pt-1">
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Account</p>
+</div>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">notifications</span>
+<span class="text-sm font-medium">Notifications</span>
+</div>
+<span class="flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white shadow-sm">3</span>
+</button>
+<button class="group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors text-[22px]">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</div>
+</button>
+</div>
+</nav>
+<div class="mt-auto px-4 pb-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="mb-4 flex items-center gap-3 px-2">
+<div class="size-9 rounded-full bg-slate-200 bg-center bg-cover border-2 border-white dark:border-slate-700 shadow-sm" data-alt="Portrait of a professor wearing glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBu49G1uiWD78zkg_PE-LF1_HcVlokZoeSkPw59Aic453In2PYdNqA-kEprTKEOBqyA69XB46QT-2HrUHgwqthAs18d718Vtf91JsSuMvCgcQDKpC3Q84dh5fV5uMWuC_i4tKDmYLBdudU_0wUJEhVxwyqy4twO4NlmOWGKN_4PnhRItzDE7T2OpikQLJCLXMlixGnGydhiyRrRzQ1ZW-RO7th2HfwCyZzNuBfjI6pktXB6KZMlJlcRrUEXskZlU4A0kNI0zbAMOl4');"></div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Dr. A. Smith</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Senior Lecturer</p>
+</div>
+</div>
+<button class="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-all">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full bg-background-light dark:bg-background-dark overflow-hidden">
+<header class="flex h-16 shrink-0 w-full items-center justify-between px-6 lg:px-8 bg-white dark:bg-[#18232e] border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div>
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-0.5">
+<span>Attendance</span>
+<span class="text-slate-300 dark:text-slate-600">/</span>
+<span>CS101</span>
+<span class="text-slate-300 dark:text-slate-600">/</span>
+<span>Session 4</span>
+</div>
+<h2 class="text-lg font-semibold text-slate-800 dark:text-white">CS101 - Intro to Programming (Sec A)</h2>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700">
+<span class="w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
+                        Server Connected
+                    </div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 border border-red-100 dark:border-red-900/50 font-medium text-sm transition-colors">
+<span class="material-symbols-outlined text-[20px]">stop_circle</span>
+<span>End Session</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-hidden p-6 lg:p-8">
+<div class="h-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-5 flex flex-col h-full">
+<div class="bg-white dark:bg-[#18232e] rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex-1 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style="background-image: radial-gradient(#2b8cee 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative z-10 w-full max-w-sm flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-5xl mb-4">qr_code_scanner</span>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Scan to Check-In</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-8 px-6">Students should scan this code with the University App to mark their attendance.</p>
+<div class="bg-white p-6 rounded-2xl border-2 border-slate-100 dark:border-slate-700 mb-8 shadow-sm">
+<img alt="Attendance QR Code" class="w-64 h-64 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARUVC17cdSCdiGv9yz8zRihn9EvTfH--HFgAkAdH12fC7QOZCN9QNWM0TD5gyN1lw9W381di9qC_Gwhj2EqO_19cVjtY9aSjwwnzHSrWnQEKN3uTNXZNIDMkDwmpMsTY3Hkp0yG25p_Vsn7IfM21TMhy9_sH8tGzpdIOlT9zhdtTaZg4DjkqSoV9lTWbsiRVViGxOT6j2ocvzur-SB3Q69kRaOwyE_zWXCieiFAIUobuoWZ0-CrT8Gd-mgEnHeBbyiHxyx34W7ksU"/>
+</div>
+<div class="w-full flex flex-col gap-3">
+<div class="flex items-center justify-center gap-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/30 px-6 py-3 rounded-xl text-primary font-mono">
+<span class="material-symbols-outlined text-2xl">timer</span>
+<span class="text-3xl font-bold tracking-wider">04:59</span>
+</div>
+<div class="flex justify-between text-xs text-slate-400 px-2">
+<span>Code refreshes in 12s</span>
+<span class="flex items-center gap-1 cursor-pointer hover:text-primary">
+<span class="material-symbols-outlined text-[14px]">refresh</span> Force Refresh
+                                        </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col bg-white dark:bg-[#18232e] rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50/50 dark:bg-slate-800/20">
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<h3 class="font-semibold text-slate-800 dark:text-white text-base">Live Attendees</h3>
+<span class="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs px-2.5 py-0.5 rounded-full font-medium border border-green-200 dark:border-green-900/50">12 Present</span>
+<span class="text-slate-400 text-xs font-medium">/ 45 Total</span>
+</div>
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-shadow text-slate-800 dark:text-white placeholder-slate-400" placeholder="Search student by name or ID..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scroll relative">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold sticky top-0 backdrop-blur-md z-10 border-b border-slate-100 dark:border-slate-800">
+<tr>
+<th class="px-6 py-3 whitespace-nowrap">Student Name</th>
+<th class="px-6 py-3 whitespace-nowrap">Roll ID</th>
+<th class="px-6 py-3 whitespace-nowrap">Check-In Time</th>
+<th class="px-6 py-3 whitespace-nowrap text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold border border-indigo-200 dark:border-indigo-800">
+                                                    JD
+                                                </div>
+<div class="flex flex-col">
+<span class="font-medium text-slate-700 dark:text-slate-200">John Doe</span>
+<span class="text-xs text-slate-400 lg:hidden">CS21045</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400">CS21045</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs">09:01:23 AM</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-xs font-medium bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]" style="font-size: 14px;">check_circle</span> Checked In
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xs font-bold border border-pink-200 dark:border-pink-800">
+                                                    AS
+                                                </div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Alice Smith</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400">CS21088</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs">09:02:05 AM</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-xs font-medium bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]" style="font-size: 14px;">check_circle</span> Checked In
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xs font-bold border border-orange-200 dark:border-orange-800">
+                                                    RJ
+                                                </div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Robert Johnson</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400">CS21012</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs">09:02:18 AM</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-xs font-medium bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]" style="font-size: 14px;">check_circle</span> Checked In
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs font-bold border border-blue-200 dark:border-blue-800">
+                                                    EM
+                                                </div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Emily Miller</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400">CS21099</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs">09:03:41 AM</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-xs font-medium bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]" style="font-size: 14px;">check_circle</span> Checked In
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs font-bold border border-purple-200 dark:border-purple-800">
+                                                    MK
+                                                </div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Michael Kim</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400">CS21055</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs">09:04:12 AM</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-xs font-medium bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]" style="font-size: 14px;">check_circle</span> Checked In
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xs font-bold border border-teal-200 dark:border-teal-800">
+                                                    SL
+                                                </div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Sarah Lee</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400">CS21002</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs">09:05:01 AM</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-xs font-medium bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]" style="font-size: 14px;">check_circle</span> Checked In
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 flex items-center justify-center text-xs font-bold border border-yellow-200 dark:border-yellow-800">
+                                                    DT
+                                                </div>
+<span class="font-medium text-slate-700 dark:text-slate-200">David Tan</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400">CS21077</td>
+<td class="px-6 py-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs">09:05:44 AM</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-xs font-medium bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]" style="font-size: 14px;">check_circle</span> Checked In
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="h-10"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Librarian Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-gray-100 font-display overflow-hidden">
+<div class="flex h-screen w-full flex-row">
+<!-- Side Navigation -->
+<aside class="w-72 bg-white dark:bg-[#1a2632] border-r border-[#e5e7eb] dark:border-gray-800 flex flex-col hidden md:flex z-20 shadow-sm">
+<div class="p-5 flex items-center gap-3 border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-3xl">local_library</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-tight tracking-tight">CMS Library</h1>
+<p class="text-[#617589] dark:text-gray-400 text-xs font-medium">Librarian Panel</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-blue-400 group transition-colors" href="#">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-sm font-medium">Book Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Borrowers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-[#111418] dark:hover:text-gray-100 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-[#e5e7eb] dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-gray-200 dark:border-gray-700" data-alt="Portrait of a female librarian smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuApzgg6VHbfrvw8oOsuaTcoj9BPyQxBciOgiRIzFzsxk-H3vm3MF7BatHcReRl2jIMnz14CsDcLaBFev418TNSYCXiCyBu88Yzol5eKjdBwClDTenMbMc8dNesoFmBoPUruj1gM6HoxhLb6RughsbRdKvDqCPB_YjvVyk9Ics8anU-Ik2ZzUNm44f0Y605XfoOzrbfk-a7xFMADSgNDxm_azZ_KDfatqJAv-87Uj7vjXrhWviDNNeIFMJJMf5T3vqA3HLFeBuvOldU");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-[#111418] dark:text-white">Sarah Jenkins</p>
+<p class="text-xs text-[#617589] dark:text-gray-400">Head Librarian</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full relative overflow-hidden">
+<!-- Top Header -->
+<header class="h-16 bg-white dark:bg-[#1a2632] border-b border-[#e5e7eb] dark:border-gray-800 flex items-center justify-between px-6 md:px-8 z-10 shrink-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Librarian Dashboard</h2>
+</div>
+<div class="flex items-center gap-4 md:gap-6">
+<!-- Search -->
+<div class="hidden md:flex relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#617589] text-[20px]">search</span>
+</div>
+<input class="block w-64 pl-10 pr-3 py-2 border-none rounded-lg leading-5 bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white placeholder-[#617589] focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm transition-all" placeholder="Search ISBN, Title, or Student ID..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-gray-700"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+<!-- Welcome & Quick Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-[#111418] dark:text-white">Good Morning, Sarah</h2>
+<p class="text-[#617589] dark:text-gray-400 mt-1">Here is the library's status for today.</p>
+</div>
+<div class="flex gap-3 flex-wrap">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-blue-600 text-white rounded-lg text-sm font-semibold shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                                Issue New Book
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-[#111418] dark:text-white rounded-lg text-sm font-semibold shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">keyboard_return</span>
+                                Process Return
+                            </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Total Books -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">library_books</span>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[24px]">library_books</span>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-medium">Total Books</p>
+</div>
+<div>
+<p class="text-[#111418] dark:text-white text-3xl font-bold tracking-tight">12,450</p>
+<p class="text-[#078838] text-xs font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                    +1.2% this month
+                                </p>
+</div>
+</div>
+<!-- Borrowed -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-orange-500">assignment_return</span>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-orange-500 text-[24px]">assignment_return</span>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-medium">Books Borrowed</p>
+</div>
+<div>
+<p class="text-[#111418] dark:text-white text-3xl font-bold tracking-tight">843</p>
+<p class="text-[#078838] text-xs font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                    +5% vs last week
+                                </p>
+</div>
+</div>
+<!-- Available -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-green-500">check_circle</span>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-green-500 text-[24px]">check_circle</span>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-medium">Available Stock</p>
+</div>
+<div>
+<p class="text-[#111418] dark:text-white text-3xl font-bold tracking-tight">11,607</p>
+<p class="text-[#617589] dark:text-gray-500 text-xs font-medium mt-1">
+                                    93% of inventory
+                                </p>
+</div>
+</div>
+<!-- Overdue -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-red-500">warning</span>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-red-500 text-[24px]">warning</span>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-medium">Overdue Returns</p>
+</div>
+<div>
+<p class="text-[#111418] dark:text-white text-3xl font-bold tracking-tight">12</p>
+<p class="text-red-500 text-xs font-medium mt-1 flex items-center gap-1">
+                                    Action Required
+                                </p>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Chart Section (Spans 2 columns on large screens) -->
+<div class="lg:col-span-2 bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Monthly Circulation Statistics</h3>
+<div class="flex bg-[#f0f2f4] dark:bg-gray-700 rounded-lg p-1">
+<button class="px-3 py-1 bg-white dark:bg-gray-600 rounded text-xs font-semibold shadow-sm text-[#111418] dark:text-white">Monthly</button>
+<button class="px-3 py-1 text-xs font-medium text-[#617589] dark:text-gray-400 hover:text-[#111418] dark:hover:text-white">Weekly</button>
+</div>
+</div>
+<!-- Mock Chart Visualization (CSS Only) -->
+<div class="w-full h-64 flex items-end justify-between gap-2 px-2">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full max-w-[40px] bg-primary/20 dark:bg-primary/30 rounded-t-sm h-[40%] group-hover:bg-primary/40 transition-all relative"></div>
+<span class="text-xs text-[#617589] dark:text-gray-400">Jan</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full max-w-[40px] bg-primary/20 dark:bg-primary/30 rounded-t-sm h-[55%] group-hover:bg-primary/40 transition-all"></div>
+<span class="text-xs text-[#617589] dark:text-gray-400">Feb</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full max-w-[40px] bg-primary/20 dark:bg-primary/30 rounded-t-sm h-[45%] group-hover:bg-primary/40 transition-all"></div>
+<span class="text-xs text-[#617589] dark:text-gray-400">Mar</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full max-w-[40px] bg-primary/20 dark:bg-primary/30 rounded-t-sm h-[70%] group-hover:bg-primary/40 transition-all"></div>
+<span class="text-xs text-[#617589] dark:text-gray-400">Apr</span>
+</div>
+<!-- Bar 5 (Active Highlight) -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full max-w-[40px] bg-primary rounded-t-sm h-[85%] shadow-lg shadow-primary/20 relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">843 Books</div>
+</div>
+<span class="text-xs font-bold text-[#111418] dark:text-white">May</span>
+</div>
+<!-- Bar 6 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full max-w-[40px] bg-primary/20 dark:bg-primary/30 rounded-t-sm h-[60%] group-hover:bg-primary/40 transition-all"></div>
+<span class="text-xs text-[#617589] dark:text-gray-400">Jun</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity List -->
+<div class="lg:col-span-1 bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Recent Activity</h3>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto max-h-[300px] pr-2">
+<!-- Item 1 -->
+<div class="flex gap-3 items-start">
+<div class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-sm">arrow_outward</span>
+</div>
+<div class="flex flex-col flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Intro to Algorithms</p>
+<p class="text-xs text-[#617589] dark:text-gray-400">Borrowed by Alice Smith</p>
+</div>
+<span class="text-xs text-[#617589] dark:text-gray-400 whitespace-nowrap">2m ago</span>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-3 items-start">
+<div class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-600 text-sm">check</span>
+</div>
+<div class="flex flex-col flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Clean Code</p>
+<p class="text-xs text-[#617589] dark:text-gray-400">Returned by John Doe</p>
+</div>
+<span class="text-xs text-[#617589] dark:text-gray-400 whitespace-nowrap">1h ago</span>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-3 items-start">
+<div class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-sm">arrow_outward</span>
+</div>
+<div class="flex flex-col flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Design Patterns</p>
+<p class="text-xs text-[#617589] dark:text-gray-400">Borrowed by Mike Ross</p>
+</div>
+<span class="text-xs text-[#617589] dark:text-gray-400 whitespace-nowrap">3h ago</span>
+</div>
+<!-- Item 4 -->
+<div class="flex gap-3 items-start">
+<div class="h-10 w-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-orange-600 text-sm">priority_high</span>
+</div>
+<div class="flex flex-col flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Overdue Alert</p>
+<p class="text-xs text-[#617589] dark:text-gray-400">Harry Potter #1 (Due yesterday)</p>
+</div>
+<span class="text-xs text-[#617589] dark:text-gray-400 whitespace-nowrap">5h ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions Table -->
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-[#dbe0e6] dark:border-gray-800 flex justify-between items-center">
+<h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Current Borrowings</h3>
+<button class="text-primary text-sm font-semibold hover:underline">View All Records</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-[#617589] dark:text-gray-400 uppercase bg-[#f6f7f8] dark:bg-gray-900/50">
+<tr>
+<th class="px-6 py-3 font-medium" scope="col">Book Title</th>
+<th class="px-6 py-3 font-medium" scope="col">Student</th>
+<th class="px-6 py-3 font-medium" scope="col">Issue Date</th>
+<th class="px-6 py-3 font-medium" scope="col">Due Date</th>
+<th class="px-6 py-3 font-medium" scope="col">Status</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe0e6] dark:divide-gray-800">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-medium text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-10 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden bg-cover bg-center" data-alt="Cover of the book Modern Physics" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvqsJzqSUcPE5gJw-ZZ8Y403QNISThBq7Jsyu8D-zBYMoXTqZ8ua5_k_5CTeyH4YsgKx2-7gvJhZ7-GOGyfp88pEDjEkKVFwD1i3XObrEVhV-i5OtWyddir2xQc6mxoDZm6KIab-ME0oNsll5UAYdFEvnoYNcotN_ewsnPPhQCC_2ENzXI5UQofE8yu8AWf-_kOQPC3yZD2UgZj49zz-6b9ZsBjDLlOVWXM6RbEUs6kDC2nZT02_9qSdSwawdUu1FMhjlWZDBOaoI');"></div>
+                                            Modern Physics
+                                        </td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">James Anderson</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">May 12, 2023</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">May 26, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
+<span class="h-1.5 w-1.5 rounded-full bg-green-600"></span> Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#617589] hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-medium text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-10 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden bg-cover bg-center" data-alt="Cover of the book Python for Data Science" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDGN69ax-WeycQQAbo35Bkkz7WkFFt46sSxweBTJ9RH_vva2JcpNKrcWxnHDZYHRQ-bDkkJaZUBAd840SFQNWng1N-KNSA1CVGerCAscme_XpWwguK7g0SCR3aZLgEOtJK_qVJy2rOCGZthH6zckhmeDa72NQCcr0pqX6LZXiVV0aYFr0xl__wgNH7x_OIYP0WFvaSvaIH7U67uV4D112VqbTDZZh1y4ohj7b5n0eCjup2qb5t9JfJ39ULFMSn6oc2ReG8TBim6FAc');"></div>
+                                            Python for Data Science
+                                        </td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">Elena Fisher</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">May 10, 2023</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">May 24, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300">
+<span class="h-1.5 w-1.5 rounded-full bg-yellow-600"></span> Due Soon
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#617589] hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-medium text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-10 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden bg-cover bg-center" data-alt="Cover of the book Universal History" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAO-mxD6_i7wM_bTHrZnRd4i8NOgzL0S2_OidNVXqhHRq3IJSJAN9GDuN2bGeYxpFc_6ViChKP0dmpSOU_sh8jQmTrgIAPFfNkzM1s_d1MCbYy2bFTMghS7c92G9M-ZYHUG2qRk4M9pHhFQRA2WXRPaulJyRzOA-IITgR1Ypz4dzVmikESK4uk-Y-cTLeBy17RGgx4mxu4MnlXNozum4rYzPhoNgS_W1tNzhbSWRRqKAErFWMLvDNvgDA_KGDgfJtaHo4nKsqtSO44');"></div>
+                                            Universal History
+                                        </td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">Nathan Drake</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">April 20, 2023</td>
+<td class="px-6 py-4 text-red-600 dark:text-red-400 font-medium">May 04, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300">
+<span class="h-1.5 w-1.5 rounded-full bg-red-600"></span> Overdue
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#617589] hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-medium text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-10 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden bg-cover bg-center" data-alt="Cover of the book Digital Marketing" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBj5Gr0H3-2I5isbRpfDfD3uzKpxJm4S_OdargYbO4k66VEwKd7jtPa7r9Iqtvcodma0Ff-OP0fB7sc-P0hv2s2KGw64k6-1hjJtDMRYUhq-HslHrCgPEBt6qhXW65Hz24Mu8uLWMgeOF9ZNgdsSEvw1xFxNjGz2pOlh-tmC0HBlZsG2ZPN21svqcpdYtiMIlMH7YBgxxKBWfxsBtgsV08pLl0mi6nx0vsa05GpUSTh5wipe5PnvxQDeRgJGg1qBIwQd_kcS9H2gXo');"></div>
+                                            Digital Marketing 101
+                                        </td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">Chloe Frazer</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">May 15, 2023</td>
+<td class="px-6 py-4 text-[#617589] dark:text-gray-300">May 29, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
+<span class="h-1.5 w-1.5 rounded-full bg-green-600"></span> Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#617589] hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

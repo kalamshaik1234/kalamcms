@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Warden Profile Settings - CMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "text-main": "#0f172a",
+                        "text-sub": "#64748b",
+                        "sidebar-hover": "#f1f5f9",
+                        "sidebar-active": "#e0f2fe"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+        .sidebar-item-active {
+            @apply bg-sidebar-active text-primary font-semibold;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white h-screen flex overflow-hidden">
+<aside class="w-72 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark flex flex-col h-full z-20">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<div class="bg-center bg-no-repeat bg-cover size-7" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpMnU2Iz8efgtswwFEzxDfZ9LhHhT5NgUH7uIXKlAJTFDQu4r9hG9maEBtVmMnLvyL5mc3DToWZvUjtIqDz3Ys60EU2LMV3NBF-PrIokVLl0r3FOLTnNiL6qraR1p771Yvr9ArQTQCc0Zp9X8IH3AvRM0WTjpslkBsO0hMJjzYvgtxyg92IUkmS5ByD80C4sTK8Zh3CyUlCNEZ5Ex1C-QZZ5jlpwrAjzcw93YmIzJOM7og2xjwchI6Bw3TAyJ2WrhL1foEkmLYlig");'></div>
+</div>
+<div>
+<h1 class="text-base font-bold text-text-main dark:text-white leading-tight">University CMS</h1>
+<div class="flex items-center gap-1.5">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+<p class="text-[11px] font-bold uppercase tracking-wider text-primary">Warden Portal</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-6 pb-6">
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">General</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">grid_view</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Management</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">apartment</span>
+<span class="text-sm font-medium">Hostel Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">groups</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Support</p>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">support_agent</span>
+<span class="text-sm font-medium">Complaints</span>
+</div>
+<span class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">12</span>
+</a>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Accounts</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">payments</span>
+<span class="text-sm font-medium">Fees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">monitoring</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="sidebar-item-active flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="text-sm font-semibold">Logout</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="h-16 flex items-center justify-between px-8 bg-surface-light dark:bg-surface-dark border-b border-slate-200 dark:border-slate-800 z-10">
+<div class="flex items-center gap-4">
+<h2 class="text-sm font-semibold text-text-sub">Profile / <span class="text-text-main dark:text-white">Settings</span></h2>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-text-sub transition-colors relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-800"></span>
+</button>
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-text-sub transition-colors">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden lg:block">
+<p class="text-xs font-bold text-text-main dark:text-white leading-none">Prof. Johnathan</p>
+<p class="text-[10px] text-text-sub mt-1">Hostel Warden</p>
+</div>
+<div class="size-9 rounded-full bg-cover bg-center ring-2 ring-primary/10" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDME3QSueb_SZ0s2wqWA9MP7UHyuRMUPo6fp6ZaKl7PI-D3P6OFJsWvyRe49Ze_XcehITjOhMEa35foO4hmf9zc22YD10vh5HxrNYhOStzylZ9V2IkKptlfNE7UWJkqm2SwSsp-MsG_1hfRzMoVvH1y31Dq8PjoxzBYs-9g4Lz3673DQgRHr0cK-YCG3F5SHwSWC-R5_c7zQsQsA3mYxDUVlh8frTD9qU-5psw3ux0RjTTQcc3GPlQcmAErSByoGbZ0A4GFs99DqAY');"></div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-5xl mx-auto space-y-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-extrabold text-text-main dark:text-white tracking-tight">Warden Profile</h1>
+<p class="text-text-sub dark:text-slate-400 text-sm">Manage your personal and professional profile details.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-text-main dark:text-slate-200 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+                        Change Password
+                    </button>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-600 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                        Edit Profile
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1 flex flex-col gap-6">
+<div class="bg-surface-light dark:bg-surface-dark p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+<div class="relative inline-block mx-auto mb-4">
+<div class="size-32 rounded-3xl bg-cover bg-center ring-4 ring-primary/10 mx-auto" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDME3QSueb_SZ0s2wqWA9MP7UHyuRMUPo6fp6ZaKl7PI-D3P6OFJsWvyRe49Ze_XcehITjOhMEa35foO4hmf9zc22YD10vh5HxrNYhOStzylZ9V2IkKptlfNE7UWJkqm2SwSsp-MsG_1hfRzMoVvH1y31Dq8PjoxzBYs-9g4Lz3673DQgRHr0cK-YCG3F5SHwSWC-R5_c7zQsQsA3mYxDUVlh8frTD9qU-5psw3ux0RjTTQcc3GPlQcmAErSByoGbZ0A4GFs99DqAY');"></div>
+<button class="absolute -bottom-2 -right-2 size-10 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl flex items-center justify-center text-primary shadow-lg">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+</div>
+<h2 class="text-xl font-bold text-text-main dark:text-white">Prof. Johnathan Doe</h2>
+<p class="text-sm text-primary font-semibold mt-1">Hostel Warden (Boys Hostel A)</p>
+<div class="mt-6 flex flex-col gap-2">
+<div class="flex items-center justify-center gap-2 text-xs text-text-sub font-medium bg-slate-50 dark:bg-slate-800/50 py-2 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">id_card</span>
+                                Staff ID: STF-2023-089
+                            </div>
+<div class="flex items-center justify-center gap-2 text-xs text-text-sub font-medium bg-slate-50 dark:bg-slate-800/50 py-2 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">history</span>
+                                Joined: Jan 15, 2021
+                            </div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<h3 class="text-sm font-bold text-text-main dark:text-white uppercase tracking-wider mb-4">Account Status</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-text-sub">Verification</span>
+<span class="text-green-600 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>Verified
+                                </span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-text-sub">Role Permissions</span>
+<span class="text-slate-700 dark:text-slate-300 font-bold">Full Access</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-text-sub">Last Login</span>
+<span class="text-slate-700 dark:text-slate-300 font-bold text-xs">Today, 08:45 AM</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 space-y-8">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800">
+<h3 class="text-lg font-bold text-text-main dark:text-white">Professional Information</h3>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Department</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">Department of Student Affairs</p>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Designation</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">Senior Hostel Warden</p>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Email Address</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">j.doe@university.edu</p>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Phone Number</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">+1 (555) 123-4567</p>
+</div>
+<div class="md:col-span-2 space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Office Address</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">Admin Block, Room G-12, Main Campus</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 bg-red-50/30 dark:bg-red-900/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500">emergency_home</span>
+<h3 class="text-lg font-bold text-text-main dark:text-white">Emergency Contact Section</h3>
+</div>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Contact Person Name</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">Sarah Johnathan</p>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Relationship</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">Spouse</p>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Primary Emergency No.</label>
+<div class="flex items-center gap-2">
+<p class="text-sm font-bold text-red-500">+1 (555) 987-6543</p>
+<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-red-100 text-red-600 dark:bg-red-900/30 font-bold">24/7 Available</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Alternative No.</label>
+<p class="text-sm font-medium text-text-main dark:text-slate-200">+1 (555) 000-1122</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800/40 p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4">
+<div>
+<h4 class="text-sm font-bold text-text-main dark:text-white">Last Profile Update</h4>
+<p class="text-xs text-text-sub mt-0.5">Your profile was last modified on October 24th, 2023 at 2:15 PM</p>
+</div>
+<button class="text-sm font-bold text-primary hover:text-blue-600 transition-colors">
+                                View Activity Log
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

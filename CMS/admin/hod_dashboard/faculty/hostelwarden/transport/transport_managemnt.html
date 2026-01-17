@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transport Bus &amp; Route Management - College CMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white">
+<div class="flex h-screen w-full overflow-hidden">
+<aside class="hidden w-64 flex-col border-r border-[#e5e7eb] bg-white dark:bg-[#1e2730] dark:border-[#2a3441] md:flex">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined filled">directions_bus</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-base font-bold leading-tight text-[#111418] dark:text-white">College CMS</h1>
+<p class="text-xs font-medium text-[#617589] dark:text-[#94a3b8]">Transport Manager</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-[#617589] transition-colors hover:bg-gray-100 hover:text-[#111418] dark:text-[#94a3b8] dark:hover:bg-[#2a3441] dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 text-primary dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined filled">directions_bus</span>
+<span class="text-sm font-medium">Buses</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-[#617589] transition-colors hover:bg-gray-100 hover:text-[#111418] dark:text-[#94a3b8] dark:hover:bg-[#2a3441] dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">alt_route</span>
+<span class="text-sm font-medium">Routes</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-[#617589] transition-colors hover:bg-gray-100 hover:text-[#111418] dark:text-[#94a3b8] dark:hover:bg-[#2a3441] dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="text-sm font-medium">Drivers</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-[#617589] transition-colors hover:bg-gray-100 hover:text-[#111418] dark:text-[#94a3b8] dark:hover:bg-[#2a3441] dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-[#617589] transition-colors hover:bg-gray-100 hover:text-[#111418] dark:text-[#94a3b8] dark:hover:bg-[#2a3441] dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<button class="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-red-50 text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span class="text-sm font-bold">Logout</span>
+</button>
+</div>
+</aside>
+<main class="flex flex-1 flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<header class="flex h-16 w-full items-center justify-between border-b border-[#e5e7eb] bg-white px-6 py-3 dark:border-[#2a3441] dark:bg-[#1e2730]">
+<button class="mr-4 text-[#617589] md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden max-w-md flex-1 md:flex">
+<div class="relative flex h-10 w-full items-center overflow-hidden rounded-lg bg-background-light dark:bg-[#2a3441]">
+<div class="flex items-center justify-center pl-3 text-[#617589] dark:text-[#94a3b8]">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="h-full w-full border-none bg-transparent px-3 text-sm text-[#111418] placeholder-[#617589] focus:ring-0 dark:text-white dark:placeholder-[#94a3b8]" placeholder="Search fleet data..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative flex h-10 w-10 items-center justify-center rounded-lg text-[#617589] hover:bg-gray-100 dark:text-[#94a3b8] dark:hover:bg-[#2a3441]">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 border border-white dark:border-[#1e2730]"></span>
+</button>
+<div class="h-10 w-10 overflow-hidden rounded-full bg-gray-200" data-alt="Profile picture of Transport Manager">
+<img alt="Transport Manager Profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKlnZ_S6dpHqRo6giLyZqp12VkfZ3GZUZZtT3kXdBvaqKgnOKwwBCfTlEmT5pT5tYFFe3pm_ANJKZ8rbh_Kr2fSAScMC-fb2HSTaI-Yp51P7Z_BeDXIdiXRQwqGFEMwpnNFtOpSk8hyPiuhjsWd7QSgLi7tQBXjn4uSov-xL1cpteZjmIV-VrBu469uR9jY03RkMivlKb9oTiztgFbI3Bdj9D9jifPkWZ8CPn2MVZldXHY1r0uXC5GmYSJvlIW5dJt7begPNpV3LM"/>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-4 md:p-8">
+<div class="mx-auto max-w-7xl">
+<div class="mb-4 flex items-center gap-2 text-sm">
+<a class="text-[#617589] hover:text-primary dark:text-[#94a3b8]" href="#">Home</a>
+<span class="text-[#617589] dark:text-[#94a3b8]">/</span>
+<span class="font-medium text-[#111418] dark:text-white">Management</span>
+</div>
+<div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-[#111418] dark:text-white md:text-3xl">Transport Management</h2>
+<p class="text-[#617589] dark:text-[#94a3b8]">Manage your bus fleet and transportation routes.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#111418] shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-[#2a3441] dark:text-white dark:ring-gray-600">
+<span class="material-symbols-outlined text-[20px]">add_road</span>
+                                Add Route
+                            </button>
+<button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:bg-blue-600">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+                                Add Bus
+                            </button>
+</div>
+</div>
+<div class="mb-8 flex flex-col gap-4">
+<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+<h3 class="text-xl font-bold text-[#111418] dark:text-white">Bus Fleet</h3>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-gray-400 text-[20px]">search</span>
+<input class="h-10 w-full min-w-[200px] rounded-lg border-gray-300 pl-10 text-sm focus:border-primary focus:ring-primary dark:border-[#2a3441] dark:bg-[#1e2730] dark:text-white" placeholder="Search bus ID..." type="text"/>
+</div>
+<select class="h-10 rounded-lg border-gray-300 text-sm focus:border-primary focus:ring-primary dark:border-[#2a3441] dark:bg-[#1e2730] dark:text-white">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Maintenance</option>
+<option>Retired</option>
+</select>
+</div>
+</div>
+<div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 dark:bg-[#1e2730] dark:ring-white/10">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-[#617589] dark:text-[#94a3b8]">
+<thead class="bg-gray-50 text-xs uppercase text-[#617589] dark:bg-[#2a3441]/50 dark:text-[#94a3b8]">
+<tr>
+<th class="px-6 py-3 font-medium">Bus Details</th>
+<th class="px-6 py-3 font-medium">License Plate</th>
+<th class="px-6 py-3 font-medium">Assigned Driver</th>
+<th class="px-6 py-3 font-medium">Capacity</th>
+<th class="px-6 py-3 font-medium">Status</th>
+<th class="px-6 py-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e5e7eb] dark:divide-[#2a3441]">
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#2a3441]/30">
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-primary dark:bg-blue-900/20">
+<span class="material-symbols-outlined">directions_bus</span>
+</div>
+<div>
+<div class="font-medium text-[#111418] dark:text-white">#101 Volvo 9700</div>
+<div class="text-xs">2021 Model</div>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 font-mono text-xs">KA-01-F-1234</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full bg-gray-200 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDYeA9Nrwr0kvxzRhBjgz3tmQTmHvcQFrtVEBY0zCGmhGFojdv1hLt6tjAXocFbYEDnacI_TU-Ap77A0zlZWZ_SCDCmfEsLAWFUYaZvphk3yZUyreEA70FP1Lic6Ppdu6IgO3lijTeAfW6nnPpDBZ7Gw8bpzB2sMqw8qW-c1bGAVRZd6A_sFMngD7YR5wHi4vKhnbDkGenxI-l5NSYM4JsHc7WtYdyQzIp5IC6VVFKpOuCkj-nGfgvfkZY2d5sOUbWPG_4qC05G_JM");'></div>
+<span>John Doe</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-medium text-[#111418] dark:text-white">50</span>
+<span class="text-xs">Seats</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20">Active</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="rounded-lg p-1 text-[#617589] hover:bg-gray-100 hover:text-primary dark:text-[#94a3b8] dark:hover:bg-[#2a3441]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="rounded-lg p-1 text-[#617589] hover:bg-red-50 hover:text-red-600 dark:text-[#94a3b8] dark:hover:bg-red-900/20 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#2a3441]/30">
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-900/20 dark:text-orange-400">
+<span class="material-symbols-outlined">directions_bus</span>
+</div>
+<div>
+<div class="font-medium text-[#111418] dark:text-white">#104 Tata Starbus</div>
+<div class="text-xs">2019 Model</div>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 font-mono text-xs">KA-05-M-8821</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full bg-gray-200 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_fI8tDEj9pvAjhAHAZWP4X-HHep9dGltcHgDoWx_vioJiTNWNeC1J_kCiCuG9tA9Uk4rQRVBp6aq9IaM4ed-P2YQrXUjYO-_mQ7iVYfJDlFTolX8B6fKaC3agXeZEpwIoY3MAAYrXHiv3ck3WydS-CM0aF-cBftRgxuzffXP7q0zcucJcrmH05ItF6e92wpKzqIY-WNA2faHsdyjrLvvgZD2Dl04q86aE4RFBdV2luk0GTXr_yNeNo3XmiUyh5uUvUhh3bjlE9Ic");'></div>
+<span>Jane Smith</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-medium text-[#111418] dark:text-white">40</span>
+<span class="text-xs">Seats</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 ring-1 ring-inset ring-yellow-600/20 dark:bg-yellow-400/10 dark:text-yellow-500 dark:ring-yellow-400/20">Maintenance</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="rounded-lg p-1 text-[#617589] hover:bg-gray-100 hover:text-primary dark:text-[#94a3b8] dark:hover:bg-[#2a3441]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="rounded-lg p-1 text-[#617589] hover:bg-red-50 hover:text-red-600 dark:text-[#94a3b8] dark:hover:bg-red-900/20 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#2a3441]/30">
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-primary dark:bg-blue-900/20">
+<span class="material-symbols-outlined">directions_bus</span>
+</div>
+<div>
+<div class="font-medium text-[#111418] dark:text-white">#202 Mercedes-Benz</div>
+<div class="text-xs">2022 Model</div>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 font-mono text-xs">KA-53-Z-9900</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full bg-gray-200 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAflGwo3xUGfNofbVdS6ypTgnfOyKJJepRoxWJVH49qlXh1zZRoVYQ7snuD-mp9fpvrQXtWT6ocghsfbF18wkYUXGvYqbC-Uik23RyKyhlcxq4HpRuYu_1YZ0ReHN-gSguA68bNnNk_Ovvhq6fhSPVVR82QnjTLOATgwXWedDUKTJ2THsCC5Qi_VYmfsuU1B72TC9DuODXzis3Eu2II60hn44DJ4lVh5Vy1Nnu6Mfln5bbays4yJOg1aEZnl3ncd-NAEVkkUhCIRf4");'></div>
+<span>Mike Ross</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-medium text-[#111418] dark:text-white">50</span>
+<span class="text-xs">Seats</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20">Active</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="rounded-lg p-1 text-[#617589] hover:bg-gray-100 hover:text-primary dark:text-[#94a3b8] dark:hover:bg-[#2a3441]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="rounded-lg p-1 text-[#617589] hover:bg-red-50 hover:text-red-600 dark:text-[#94a3b8] dark:hover:bg-red-900/20 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between border-t border-[#e5e7eb] px-6 py-3 dark:border-[#2a3441]">
+<div class="text-xs text-[#617589] dark:text-[#94a3b8]">Showing 3 of 42 buses</div>
+<div class="flex gap-2">
+<button class="rounded-md border border-[#e5e7eb] px-2 py-1 text-sm font-medium hover:bg-gray-50 disabled:opacity-50 dark:border-[#2a3441] dark:hover:bg-[#2a3441]" disabled="">Prev</button>
+<button class="rounded-md border border-[#e5e7eb] px-2 py-1 text-sm font-medium hover:bg-gray-50 dark:border-[#2a3441] dark:hover:bg-[#2a3441]">Next</button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+<h3 class="text-xl font-bold text-[#111418] dark:text-white">Route Network</h3>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-gray-400 text-[20px]">search</span>
+<input class="h-10 w-full min-w-[200px] rounded-lg border-gray-300 pl-10 text-sm focus:border-primary focus:ring-primary dark:border-[#2a3441] dark:bg-[#1e2730] dark:text-white" placeholder="Search route..." type="text"/>
+</div>
+<select class="h-10 rounded-lg border-gray-300 text-sm focus:border-primary focus:ring-primary dark:border-[#2a3441] dark:bg-[#1e2730] dark:text-white">
+<option>All Zones</option>
+<option>North Zone</option>
+<option>South Zone</option>
+<option>City Center</option>
+</select>
+</div>
+</div>
+<div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 dark:bg-[#1e2730] dark:ring-white/10">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-[#617589] dark:text-[#94a3b8]">
+<thead class="bg-gray-50 text-xs uppercase text-[#617589] dark:bg-[#2a3441]/50 dark:text-[#94a3b8]">
+<tr>
+<th class="px-6 py-3 font-medium">Route Name</th>
+<th class="px-6 py-3 font-medium">Path &amp; Stops</th>
+<th class="px-6 py-3 font-medium">Assigned Buses</th>
+<th class="px-6 py-3 font-medium">Est. Duration</th>
+<th class="px-6 py-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e5e7eb] dark:divide-[#2a3441]">
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#2a3441]/30">
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400">
+<span class="material-symbols-outlined">alt_route</span>
+</div>
+<div>
+<div class="font-medium text-[#111418] dark:text-white">Route A - North</div>
+<div class="text-xs">Zone: North Campus</div>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="font-medium text-[#111418] dark:text-white">Main Gate <span class="mx-1 text-gray-400">→</span> City Center</span>
+<span class="text-xs">8 Stops • 12.5 km</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex -space-x-2">
+<span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-800 ring-2 ring-white dark:bg-blue-900 dark:text-blue-200 dark:ring-[#1e2730]">101</span>
+<span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-800 ring-2 ring-white dark:bg-blue-900 dark:text-blue-200 dark:ring-[#1e2730]">105</span>
+<span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-xs text-gray-600 ring-2 ring-white dark:bg-gray-700 dark:text-gray-300 dark:ring-[#1e2730]">+2</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>45 min</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="rounded-lg p-1 text-[#617589] hover:bg-gray-100 hover:text-primary dark:text-[#94a3b8] dark:hover:bg-[#2a3441]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="rounded-lg p-1 text-[#617589] hover:bg-red-50 hover:text-red-600 dark:text-[#94a3b8] dark:hover:bg-red-900/20 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#2a3441]/30">
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-900/20 dark:text-teal-400">
+<span class="material-symbols-outlined">alt_route</span>
+</div>
+<div>
+<div class="font-medium text-[#111418] dark:text-white">Route B - Dorms</div>
+<div class="text-xs">Zone: Residential</div>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="font-medium text-[#111418] dark:text-white">Dorm A <span class="mx-1 text-gray-400">→</span> Science Park</span>
+<span class="text-xs">4 Stops • 5.2 km</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex -space-x-2">
+<span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-800 ring-2 ring-white dark:bg-blue-900 dark:text-blue-200 dark:ring-[#1e2730]">202</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>20 min</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="rounded-lg p-1 text-[#617589] hover:bg-gray-100 hover:text-primary dark:text-[#94a3b8] dark:hover:bg-[#2a3441]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="rounded-lg p-1 text-[#617589] hover:bg-red-50 hover:text-red-600 dark:text-[#94a3b8] dark:hover:bg-red-900/20 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#2a3441]/30">
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-pink-50 text-pink-600 dark:bg-pink-900/20 dark:text-pink-400">
+<span class="material-symbols-outlined">alt_route</span>
+</div>
+<div>
+<div class="font-medium text-[#111418] dark:text-white">Route C - Exp</div>
+<div class="text-xs">Zone: Express Way</div>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="font-medium text-[#111418] dark:text-white">South Gate <span class="mx-1 text-gray-400">→</span> Library</span>
+<span class="text-xs">Direct • 8.0 km</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">Unassigned</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>15 min</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="rounded-lg p-1 text-[#617589] hover:bg-gray-100 hover:text-primary dark:text-[#94a3b8] dark:hover:bg-[#2a3441]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="rounded-lg p-1 text-[#617589] hover:bg-red-50 hover:text-red-600 dark:text-[#94a3b8] dark:hover:bg-red-900/20 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between border-t border-[#e5e7eb] px-6 py-3 dark:border-[#2a3441]">
+<div class="text-xs text-[#617589] dark:text-[#94a3b8]">Showing 3 of 18 routes</div>
+<div class="flex gap-2">
+<button class="rounded-md border border-[#e5e7eb] px-2 py-1 text-sm font-medium hover:bg-gray-50 disabled:opacity-50 dark:border-[#2a3441] dark:hover:bg-[#2a3441]" disabled="">Prev</button>
+<button class="rounded-md border border-[#e5e7eb] px-2 py-1 text-sm font-medium hover:bg-gray-50 dark:border-[#2a3441] dark:hover:bg-[#2a3441]">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

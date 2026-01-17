@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hostel Fee Management - Warden Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "text-main": "#0f172a",
+                        "text-sub": "#64748b",
+                        "sidebar-hover": "#f1f5f9",
+                        "sidebar-active": "#e0f2fe"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+        .sidebar-item-active {
+            @apply bg-sidebar-active text-primary font-semibold;
+        }
+        .sidebar-icon-active {
+            @apply text-primary;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white h-screen flex overflow-hidden">
+<aside class="w-72 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark flex flex-col h-full z-20">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<div class="bg-center bg-no-repeat bg-cover size-7" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpMnU2Iz8efgtswwFEzxDfZ9LhHhT5NgUH7uIXKlAJTFDQu4r9hG9maEBtVmMnLvyL5mc3DToWZvUjtIqDz3Ys60EU2LMV3NBF-PrIokVLl0r3FOLTnNiL6qraR1p771Yvr9ArQTQCc0Zp9X8IH3AvRM0WTjpslkBsO0hMJjzYvgtxyg92IUkmS5ByD80C4sTK8Zh3CyUlCNEZ5Ex1C-QZZ5jlpwrAjzcw93YmIzJOM7og2xjwchI6Bw3TAyJ2WrhL1foEkmLYlig");'></div>
+</div>
+<div>
+<h1 class="text-base font-bold text-text-main dark:text-white leading-tight">University CMS</h1>
+<div class="flex items-center gap-1.5">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+<p class="text-[11px] font-bold uppercase tracking-wider text-primary">Warden Portal</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-6 pb-6">
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">General</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">grid_view</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Management</p>
+<nav class="space-y-1">
+<div class="group">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">apartment</span>
+<span class="text-sm font-medium">Hostel Management</span>
+</a>
+<div class="ml-9 border-l border-slate-200 dark:border-slate-800 space-y-1 mt-1">
+<a class="block px-4 py-1.5 text-xs font-medium text-text-sub hover:text-primary" href="#">Hostels</a>
+<a class="block px-4 py-1.5 text-xs font-medium text-text-sub hover:text-primary" href="#">Rooms</a>
+<a class="block px-4 py-1.5 text-xs font-medium text-text-sub hover:text-primary" href="#">Room Allocation</a>
+</div>
+</div>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Records</p>
+<nav class="space-y-1">
+<div class="group">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">groups</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+<div class="ml-9 border-l border-slate-200 dark:border-slate-800 space-y-1 mt-1">
+<a class="block px-4 py-1.5 text-xs font-medium text-text-sub hover:text-primary" href="#">Student List</a>
+<a class="block px-4 py-1.5 text-xs font-medium text-text-sub hover:text-primary" href="#">Student Movement</a>
+</div>
+</div>
+</nav>
+</div>
+<div>
+<p class="px-4 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Support</p>
+<nav class="space-y-1">
+<div class="group">
+<a class="flex items-center justify-between px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">support_agent</span>
+<span class="text-sm font-medium">Complaints</span>
+</div>
+<span class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">12</span>
+</a>
+<div class="ml-9 border-l border-slate-200 dark:border-slate-800 space-y-1 mt-1">
+<a class="block px-4 py-1.5 text-xs font-medium text-text-sub hover:text-primary" href="#">New Complaints</a>
+<a class="block px-4 py-1.5 text-xs font-medium text-text-sub hover:text-primary" href="#">Resolved</a>
+</div>
+</div>
+</nav>
+</div>
+<div>
+<nav class="space-y-1">
+<a class="sidebar-item-active flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+<span class="text-sm">Fees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">monitoring</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-sub dark:text-slate-400 hover:bg-sidebar-hover dark:hover:bg-slate-800/50 hover:text-text-main transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="text-sm font-semibold">Logout</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="h-16 flex items-center justify-between px-8 bg-surface-light dark:bg-surface-dark border-b border-slate-200 dark:border-slate-800 z-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden sm:flex items-center gap-3">
+<h2 class="text-sm font-semibold text-text-sub">Hostel Management / <span class="text-text-main dark:text-white font-bold">Hostel Fee Management</span></h2>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-900/50 rounded-full px-4 py-1.5 w-72 border border-transparent focus-within:border-primary/30 focus-within:bg-white transition-all">
+<span class="material-symbols-outlined text-text-sub text-[20px]">search</span>
+<input class="bg-transparent border-none outline-none text-sm ml-2 w-full text-text-main dark:text-white placeholder-text-sub focus:ring-0 p-0" placeholder="Search student or transaction..." type="text"/>
+</div>
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-text-sub transition-colors relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-800"></span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden lg:block">
+<p class="text-xs font-bold text-text-main dark:text-white leading-none">Prof. Johnathan</p>
+<p class="text-[10px] text-text-sub mt-1 uppercase font-bold tracking-tight">Hostel Warden</p>
+</div>
+<div class="size-9 rounded-full bg-cover bg-center ring-2 ring-primary/10" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDME3QSueb_SZ0s2wqWA9MP7UHyuRMUPo6fp6ZaKl7PI-D3P6OFJsWvyRe49Ze_XcehITjOhMEa35foO4hmf9zc22YD10vh5HxrNYhOStzylZ9V2IkKptlfNE7UWJkqm2SwSsp-MsG_1hfRzMoVvH1y31Dq8PjoxzBYs-9g4Lz3673DQgRHr0cK-YCG3F5SHwSWC-R5_c7zQsQsA3mYxDUVlh8frTD9qU-5psw3ux0RjTTQcc3GPlQcmAErSByoGbZ0A4GFs99DqAY');"></div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-7xl mx-auto flex flex-col gap-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-extrabold text-text-main dark:text-white tracking-tight uppercase">Hostel Fee Management</h1>
+<p class="text-text-sub dark:text-slate-400 text-sm">Monitor fee collection, pending dues, and scholarship adjustments.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-text-main dark:text-slate-200 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                        Fee Reports
+                    </button>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-600 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">add_card</span>
+                        New Payment
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 rounded-2xl bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="bg-green-500/10 p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-green-500 text-[24px]">payments</span>
+</div>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-0.5 rounded-full uppercase tracking-wider">Collected</span>
+</div>
+<p class="text-text-sub dark:text-slate-400 text-xs font-bold uppercase tracking-widest">Total Fees Collected</p>
+<div class="flex items-baseline gap-2 mt-1">
+<p class="text-text-main dark:text-white text-3xl font-extrabold">$245,800</p>
+<span class="text-xs text-green-500 font-bold">+12% vs last month</span>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="bg-red-500/10 p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-red-500 text-[24px]">pending_actions</span>
+</div>
+<span class="text-[10px] font-bold text-red-600 bg-red-50 dark:bg-red-900/20 px-2 py-0.5 rounded-full uppercase tracking-wider">Immediate</span>
+</div>
+<p class="text-text-sub dark:text-slate-400 text-xs font-bold uppercase tracking-widest">Pending Dues</p>
+<div class="flex items-baseline gap-2 mt-1">
+<p class="text-text-main dark:text-white text-3xl font-extrabold">$18,450</p>
+<span class="text-xs text-red-500 font-bold">24 students overdue</span>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="bg-blue-500/10 p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-blue-500 text-[24px]">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-bold text-blue-600 bg-blue-50 dark:bg-blue-900/20 px-2 py-0.5 rounded-full uppercase tracking-wider">Adjustment</span>
+</div>
+<p class="text-text-sub dark:text-slate-400 text-xs font-bold uppercase tracking-widest">Scholarship Adjustments</p>
+<div class="flex items-baseline gap-2 mt-1">
+<p class="text-text-main dark:text-white text-3xl font-extrabold">$12,000</p>
+<span class="text-xs text-blue-500 font-bold">15 Active Scholarships</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-8 py-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+<div>
+<h3 class="text-lg font-bold text-text-main dark:text-white tracking-tight">Student Fee Records</h3>
+<p class="text-xs text-text-sub">Overview of recent payments and pending status across all blocks.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+<button class="px-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-700 shadow-sm rounded-md">All</button>
+<button class="px-3 py-1.5 text-xs font-bold text-text-sub hover:text-text-main">Overdue</button>
+<button class="px-3 py-1.5 text-xs font-bold text-text-sub hover:text-text-main">Partial</button>
+</div>
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg text-text-sub hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-900/50 text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-200 dark:border-slate-800">
+<tr>
+<th class="px-8 py-4">Student Details</th>
+<th class="px-8 py-4">Total Fee</th>
+<th class="px-8 py-4">Paid Amount</th>
+<th class="px-8 py-4">Status</th>
+<th class="px-8 py-4">Due Date</th>
+<th class="px-8 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATbMAfE5FnIBg7TVFobaAx4eYaGG__pOrr6npHfOBITV8d_q03tHTjtQBJaUf3QJKWiLXxn9eBaX40IwlPXHC_MXDdzPnAj3lw77OnWs4CCWaptsC1x1OQCs5eyWm37M2ncVDSz1gYgeVJG3isYIVSKiU5Z68wndO-1ZUO6wjPZ0FPuw5j5-UudxQF5-s3m_gZ7JcdzyzcGcJz-sYIN46Fq7iX_gQqvFFigki4pgp0Y8BDM_60JuKyK1spRJ5MXagr7Z2Fv6bdib4');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white">Alex Johnson</span>
+<span class="text-[11px] text-text-sub font-medium">B-102 (Engineering)</span>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-semibold text-text-main dark:text-slate-300">$2,400</td>
+<td class="px-8 py-5 text-sm font-semibold text-green-600">$2,400</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400 border border-green-100 dark:border-green-900/30 uppercase tracking-wider">
+                                        Paid
+                                    </span>
+</td>
+<td class="px-8 py-5 text-xs text-text-sub">Aug 15, 2024</td>
+<td class="px-8 py-5 text-right">
+<button class="text-xs font-bold text-slate-400 cursor-not-allowed" disabled="">
+                                        Sent
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn1fw18pHlJEO6jOgSsgM-MtDbKBI42frMgSP6hyj4D7O8DREkY0kZIYFldXhZOpD7eckoPKqa9MvLY4jABcP0C6rR8UxL6fgQAdDymbGKVaLfAvpm2cnS3T6M8sIKZMpzh98In6CV3fJbzo1x9pLuFWP72M2RQIXRlFJrSNZkbnaBorzAihP_x--v90VhEPkDhYy7Vp_OJoQpBQ41fiCYnaJwjh6z2w4BVtsU0mOlJhh-6lYkW-oxOnr9EqMB8ve0TKto_ozM5KY');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white">David Chen</span>
+<span class="text-[11px] text-text-sub font-medium">C-405 (Science)</span>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-semibold text-text-main dark:text-slate-300">$2,400</td>
+<td class="px-8 py-5 text-sm font-semibold text-orange-600">$1,200</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-orange-50 text-orange-600 dark:bg-orange-900/20 dark:text-orange-400 border border-orange-100 dark:border-orange-900/30 uppercase tracking-wider">
+                                        Partial
+                                    </span>
+</td>
+<td class="px-8 py-5 text-xs text-text-sub">Sep 10, 2024</td>
+<td class="px-8 py-5 text-right">
+<button class="flex items-center gap-1.5 ml-auto text-xs font-bold text-primary hover:bg-primary/5 px-3 py-1.5 rounded-lg border border-primary/20 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+                                        Send Reminder
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-200 dark:border-slate-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAo3bkBh5Ih5vhaFqHn1dWSFWOfGnNH_s9rE47BEDMHxuzqmVRqPA_7bhBx5o-nfz8eJFn8kwTkZV5DmPehzce4YXaXbJAtaEhDYCclHa9SA9_nH4w2g1AZfGlyYcXp6gyHJTtads04tSkhKrJrVtMzkFvZqrSixzF-sjNzvN8LOdhWC-FjRTX8MnxAuVAqfpzO3-IxAekkiFLukLh3IEZlTxorIEZtJO4HnumWhd7v3YpADAYXAQbbp2HkNBPXULG95sbQ_R7bQtE');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white">Sarah Wilson</span>
+<span class="text-[11px] text-text-sub font-medium">A-201 (Arts)</span>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-semibold text-text-main dark:text-slate-300">$2,400</td>
+<td class="px-8 py-5 text-sm font-semibold text-red-600">$0</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400 border border-red-100 dark:border-red-900/30 uppercase tracking-wider">
+                                        Overdue
+                                    </span>
+</td>
+<td class="px-8 py-5 text-xs text-red-500 font-bold">Aug 01, 2024</td>
+<td class="px-8 py-5 text-right">
+<button class="flex items-center gap-1.5 ml-auto text-xs font-bold text-white bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg transition-all shadow-md shadow-red-500/10">
+<span class="material-symbols-outlined text-[16px]">emergency</span>
+                                        Send Reminder
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-5 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/30 dark:bg-slate-900/20">
+<p class="text-xs text-text-sub font-medium">Showing 3 of 150 students</p>
+<div class="flex items-center gap-2">
+<button class="p-1.5 border border-slate-200 dark:border-slate-700 rounded text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-1.5 border border-slate-200 dark:border-slate-700 rounded text-text-main hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

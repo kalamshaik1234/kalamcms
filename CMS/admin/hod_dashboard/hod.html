@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HOD Department Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "primary-dark": "#1a6cb8",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }.sidebar-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-nav::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }@keyframes growUp {
+            from { height: 0; }
+        }
+        .bar-animate {
+            animation: growUp 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display flex h-screen overflow-hidden text-[#111418] dark:text-white">
+<aside class="w-72 bg-white dark:bg-[#1A2633] border-r border-[#dbe0e6] dark:border-[#2A3B4D] flex flex-col h-full shadow-sm z-50 transition-all duration-300 hidden lg:flex">
+<div class="h-16 flex items-center px-6 border-b border-[#f0f2f4] dark:border-[#2A3B4D]">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight text-[#111418] dark:text-white">College CMS</h1>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto sidebar-nav py-4 px-3 flex flex-col gap-6">
+<div class="p-3 bg-background-light dark:bg-[#101922] rounded-xl flex items-center gap-3 border border-transparent dark:border-[#2A3B4D]">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-gray-200 dark:border-gray-700 shadow-sm" data-alt="Profile picture of HOD" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1SUdK84nh64sP4-6zgdzzk-YbnOSXyBZnICAdoBOygXwxXBFE4DLu8EkDPwIEP2qmkwBs5LzEZVgdIfkKJsqQnrfwZqZq29xpbdVDfb6HJ1UvGsJLJ_HwV6NqcqvejJM0W6-uAeBDpYKdRlM9kv9szfcW4saFj2DNIgaZkX5InHTdeiKaj-5URp63eW3LEbMqDxQoT7oxEeXLtn-61qWxzResV4J3zGJLYGYp_kxDjJWqByS-e77ffsGnuSNq4Rf77ZW4b-lPhiM");'>
+</div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-sm font-semibold truncate dark:text-white">Dr. Alan Grant</p>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="bg-primary/10 text-primary dark:text-blue-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">HOD</span>
+<span class="text-xs text-[#617589] dark:text-gray-400 truncate">Comp. Sci.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="px-3 text-xs font-semibold text-[#94a3b8] dark:text-[#64748b] tracking-wider uppercase mb-2">Main Menu</p>
+<details class="group" open="">
+<summary class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 bg-primary/10 text-primary dark:text-blue-400 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pl-10 pr-2 pt-1 pb-2 flex flex-col gap-1">
+<a class="block px-3 py-1.5 text-sm font-medium text-primary dark:text-blue-400 bg-white dark:bg-[#2A3B4D] rounded-md shadow-sm border border-gray-100 dark:border-transparent" href="#">Overview</a>
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md transition-colors" href="#">Analytics</a>
+<a class="flex justify-between items-center px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md transition-colors" href="#">
+<span>Tasks</span>
+<span class="bg-primary text-white text-[10px] font-bold px-1.5 rounded-full h-4 flex items-center justify-center">5</span>
+</a>
+</div>
+</details>
+<details class="group">
+<summary class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">domain</span>
+<span class="text-sm font-medium">Department</span>
+</div>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-open:rotate-180 opacity-50">expand_more</span>
+</summary>
+<div class="pl-10 pr-2 pt-1 pb-2 flex flex-col gap-1">
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Staff List</a>
+<a class="flex justify-between items-center px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">
+<span>Approvals</span>
+<span class="bg-red-500 text-white text-[10px] font-bold px-1.5 rounded-full h-4 flex items-center justify-center">3</span>
+</a>
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Budget</a>
+</div>
+</details>
+<details class="group">
+<summary class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-sm font-medium">Academics</span>
+</div>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-open:rotate-180 opacity-50">expand_more</span>
+</summary>
+<div class="pl-10 pr-2 pt-1 pb-2 flex flex-col gap-1">
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Time Table</a>
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Syllabus</a>
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Examinations</a>
+</div>
+</details>
+<details class="group">
+<summary class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-sm font-medium">Attendance</span>
+</div>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-open:rotate-180 opacity-50">expand_more</span>
+</summary>
+<div class="pl-10 pr-2 pt-1 pb-2 flex flex-col gap-1">
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Student Attendance</a>
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Staff Attendance</a>
+</div>
+</details>
+<details class="group">
+<summary class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</div>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-open:rotate-180 opacity-50">expand_more</span>
+</summary>
+<div class="pl-10 pr-2 pt-1 pb-2 flex flex-col gap-1">
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Academic Performance</a>
+<a class="block px-3 py-1.5 text-sm text-[#617589] dark:text-[#94a3b8] hover:text-[#111418] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-md" href="#">Financial Reports</a>
+</div>
+</details>
+</div>
+<div class="flex flex-col gap-1 mt-2">
+<p class="px-3 text-xs font-semibold text-[#94a3b8] dark:text-[#64748b] tracking-wider uppercase mb-2">Resources (View Only)</p>
+<a class="flex items-center justify-between rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">apartment</span>
+<span class="text-sm font-medium">Hostel</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>
+</a>
+<a class="flex items-center justify-between rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">directions_bus</span>
+<span class="text-sm font-medium">Transport</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>
+</a>
+<a class="flex items-center justify-between rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">local_library</span>
+<span class="text-sm font-medium">Library</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>
+</a>
+</div>
+</div>
+<div class="p-4 border-t border-[#f0f2f4] dark:border-[#2A3B4D] flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[#475569] dark:text-[#cbd5e1] hover:bg-gray-50 dark:hover:bg-[#2A3B4D] hover:text-[#111418] dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<button class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors w-full text-left">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto bg-[#f8fafc] dark:bg-[#0B1219] p-6 lg:p-8 relative">
+<div class="max-w-7xl mx-auto space-y-6">
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs font-semibold text-primary dark:text-blue-400 tracking-wider uppercase">Department of Computer Science</span>
+</div>
+<h2 class="text-2xl font-bold text-[#111418] dark:text-white">Overview</h2>
+<p class="text-sm text-[#64748b] dark:text-[#94a3b8] mt-1">Welcome back, Dr. Grant. Here's what's happening in your department today.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#1A2633] rounded-lg border border-gray-200 dark:border-[#2A3B4D] shadow-sm">
+<span class="material-symbols-outlined text-gray-500 text-[20px]">calendar_month</span>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Academic Year 2023-24</span>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm shadow-blue-500/20 flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Create Notice</span>
+</button>
+</div>
+</header>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-[#1A2633] p-5 rounded-xl shadow-sm border border-gray-100 dark:border-[#2A3B4D] group hover:border-blue-200 dark:hover:border-blue-800 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-primary dark:text-blue-400">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +2
+                        </span>
+</div>
+<h3 class="text-3xl font-bold text-[#111418] dark:text-white mb-1">42</h3>
+<p class="text-sm font-medium text-[#64748b] dark:text-[#94a3b8]">Total Faculty</p>
+</div>
+<div class="bg-white dark:bg-[#1A2633] p-5 rounded-xl shadow-sm border border-gray-100 dark:border-[#2A3B4D] group hover:border-purple-200 dark:hover:border-purple-800 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-purple-50 dark:bg-purple-900/30 rounded-lg text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-gray-500 bg-gray-50 dark:bg-gray-800 px-2 py-1 rounded-full">
+                            4 Years
+                        </span>
+</div>
+<h3 class="text-3xl font-bold text-[#111418] dark:text-white mb-1">1,205</h3>
+<p class="text-sm font-medium text-[#64748b] dark:text-[#94a3b8]">Active Students</p>
+</div>
+<div class="bg-white dark:bg-[#1A2633] p-5 rounded-xl shadow-sm border border-red-100 dark:border-[#2A3B4D] relative overflow-hidden group hover:border-red-200 dark:hover:border-red-800 transition-all">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-red-50 dark:bg-red-900/10 rounded-full opacity-50 group-hover:scale-110 transition-transform"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2.5 bg-red-50 dark:bg-red-900/30 rounded-lg text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-red-600 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded-full animate-pulse">
+                            Action Req.
+                        </span>
+</div>
+<h3 class="text-3xl font-bold text-[#111418] dark:text-white mb-1 relative z-10">8</h3>
+<p class="text-sm font-medium text-[#64748b] dark:text-[#94a3b8] relative z-10">Pending Approvals</p>
+</div>
+<div class="bg-white dark:bg-[#1A2633] p-5 rounded-xl shadow-sm border border-gray-100 dark:border-[#2A3B4D] group hover:border-teal-200 dark:hover:border-teal-800 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-teal-50 dark:bg-teal-900/30 rounded-lg text-teal-600 dark:text-teal-400">
+<span class="material-symbols-outlined">checklist</span>
+</div>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-teal-600 bg-teal-50 dark:bg-teal-900/20 px-2 py-1 rounded-full">
+                            Today
+                        </span>
+</div>
+<h3 class="text-3xl font-bold text-[#111418] dark:text-white mb-1">87%</h3>
+<p class="text-sm font-medium text-[#64748b] dark:text-[#94a3b8]">Avg. Attendance</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white dark:bg-[#1A2633] rounded-xl shadow-sm border border-gray-100 dark:border-[#2A3B4D] p-6 flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-bold text-[#111418] dark:text-white text-lg">Student Attendance Trends</h3>
+<p class="text-xs text-[#64748b]">Weekly average across all years</p>
+</div>
+<select class="text-xs border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-lg text-[#111418] dark:text-white px-3 py-1.5 focus:ring-0 focus:border-primary">
+<option>This Week</option>
+<option>Last Week</option>
+<option>Last Month</option>
+</select>
+</div>
+<div class="flex-1 flex items-end justify-between gap-2 sm:gap-4 h-64 w-full pt-4 pb-2">
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full max-w-[40px] bg-gray-100 dark:bg-gray-800 rounded-t-lg h-full overflow-hidden flex items-end">
+<div class="w-full bg-blue-300 dark:bg-blue-900/40 rounded-t-lg bar-animate group-hover:bg-blue-400 transition-colors relative" style="height: 85%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">85%</div>
+</div>
+</div>
+<span class="text-xs font-medium text-[#64748b]">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full max-w-[40px] bg-gray-100 dark:bg-gray-800 rounded-t-lg h-full overflow-hidden flex items-end">
+<div class="w-full bg-blue-400 dark:bg-blue-800/60 rounded-t-lg bar-animate group-hover:bg-blue-500 transition-colors relative" style="height: 92%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">92%</div>
+</div>
+</div>
+<span class="text-xs font-medium text-[#64748b]">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full max-w-[40px] bg-gray-100 dark:bg-gray-800 rounded-t-lg h-full overflow-hidden flex items-end">
+<div class="w-full bg-primary dark:bg-blue-600 rounded-t-lg bar-animate group-hover:bg-blue-600 transition-colors relative" style="height: 88%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">88%</div>
+</div>
+</div>
+<span class="text-xs font-medium text-[#64748b]">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full max-w-[40px] bg-gray-100 dark:bg-gray-800 rounded-t-lg h-full overflow-hidden flex items-end">
+<div class="w-full bg-blue-300 dark:bg-blue-900/40 rounded-t-lg bar-animate group-hover:bg-blue-400 transition-colors relative" style="height: 78%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">78%</div>
+</div>
+</div>
+<span class="text-xs font-medium text-[#64748b]">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full max-w-[40px] bg-gray-100 dark:bg-gray-800 rounded-t-lg h-full overflow-hidden flex items-end">
+<div class="w-full bg-blue-200 dark:bg-blue-900/20 rounded-t-lg bar-animate group-hover:bg-blue-300 transition-colors relative" style="height: 65%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">65%</div>
+</div>
+</div>
+<span class="text-xs font-medium text-[#64748b]">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer opacity-60">
+<div class="relative w-full max-w-[40px] bg-gray-100 dark:bg-gray-800 rounded-t-lg h-full overflow-hidden flex items-end">
+<div class="w-full bg-gray-300 dark:bg-gray-700 rounded-t-lg bar-animate group-hover:bg-gray-400 transition-colors relative" style="height: 45%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">45%</div>
+</div>
+</div>
+<span class="text-xs font-medium text-[#64748b]">Sat</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1 bg-white dark:bg-[#1A2633] rounded-xl shadow-sm border border-gray-100 dark:border-[#2A3B4D] flex flex-col h-full">
+<div class="p-5 border-b border-gray-100 dark:border-[#2A3B4D] flex justify-between items-center">
+<h3 class="font-bold text-[#111418] dark:text-white text-lg">Quick Actions</h3>
+<a class="text-xs font-medium text-primary hover:text-primary-dark" href="#">View Pending (8)</a>
+</div>
+<div class="flex-1 overflow-y-auto p-2">
+<div class="p-3 hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-lg transition-colors cursor-pointer border-b border-gray-50 dark:border-gray-800 last:border-0">
+<div class="flex items-start gap-3">
+<div class="h-8 w-8 rounded-full bg-orange-100 dark:bg-orange-900/20 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
+<span class="material-symbols-outlined text-[16px]">flight_takeoff</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Leave Request</p>
+<p class="text-xs text-[#64748b] mt-0.5">Prof. Sarah Connor • 2 days</p>
+</div>
+<button class="text-primary text-xs font-medium border border-blue-100 dark:border-blue-900 bg-blue-50 dark:bg-blue-900/10 px-2 py-1 rounded hover:bg-blue-100 transition">Approve</button>
+</div>
+</div>
+<div class="p-3 hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-lg transition-colors cursor-pointer border-b border-gray-50 dark:border-gray-800 last:border-0">
+<div class="flex items-start gap-3">
+<div class="h-8 w-8 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400 shrink-0">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Budget Approval</p>
+<p class="text-xs text-[#64748b] mt-0.5">Lab Equipment • $1,200</p>
+</div>
+<button class="text-primary text-xs font-medium border border-blue-100 dark:border-blue-900 bg-blue-50 dark:bg-blue-900/10 px-2 py-1 rounded hover:bg-blue-100 transition">Review</button>
+</div>
+</div>
+<div class="p-3 hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-lg transition-colors cursor-pointer border-b border-gray-50 dark:border-gray-800 last:border-0">
+<div class="flex items-start gap-3">
+<div class="h-8 w-8 rounded-full bg-purple-100 dark:bg-purple-900/20 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
+<span class="material-symbols-outlined text-[16px]">edit_document</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Syllabus Change</p>
+<p class="text-xs text-[#64748b] mt-0.5">Data Structures • Rev 2.0</p>
+</div>
+<button class="text-primary text-xs font-medium border border-blue-100 dark:border-blue-900 bg-blue-50 dark:bg-blue-900/10 px-2 py-1 rounded hover:bg-blue-100 transition">Review</button>
+</div>
+</div>
+<div class="p-3 hover:bg-gray-50 dark:hover:bg-[#2A3B4D] rounded-lg transition-colors cursor-pointer last:border-0">
+<div class="flex items-start gap-3">
+<div class="h-8 w-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-500 shrink-0">
+<span class="material-symbols-outlined text-[16px]">event</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-[#111418] dark:text-white">Dept Meeting</p>
+<p class="text-xs text-[#64748b] mt-0.5">Today, 2:00 PM • Conf Room</p>
+</div>
+<span class="text-xs text-gray-400 font-medium">Join</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1A2633] rounded-xl shadow-sm border border-gray-100 dark:border-[#2A3B4D] overflow-hidden">
+<div class="p-5 border-b border-gray-100 dark:border-[#2A3B4D] flex justify-between items-center">
+<div>
+<h3 class="font-bold text-[#111418] dark:text-white text-lg">Active Faculty</h3>
+<p class="text-xs text-[#64748b]">Currently present on campus</p>
+</div>
+<a class="text-sm font-medium text-primary hover:text-primary-dark" href="#">View Staff Directory</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-gray-100 dark:border-[#2A3B4D] bg-gray-50/50 dark:bg-gray-800/20 text-xs uppercase tracking-wide text-[#64748b] font-semibold">
+<th class="p-4">Faculty Name</th>
+<th class="p-4">Designation</th>
+<th class="p-4">Today's Load</th>
+<th class="p-4">Status</th>
+<th class="p-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="text-sm text-[#111418] dark:text-[#cbd5e1]">
+<tr class="border-b border-gray-50 dark:border-[#2A3B4D] hover:bg-gray-50 dark:hover:bg-[#2A3B4D]/50 transition-colors">
+<td class="p-4 font-medium flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-gray-200 dark:bg-gray-700 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCkwWufaxzQTKimvfDDTheTlgEHmwvalFRb_fKILtJNblfeEmuuFg36cKu821L4Q--hn-gXUuFgryjD6AETI4EKBVknKi19_Ricay54iGRw7T4rlkQuOKO9lLHoK8T4clFJF_Wq1Z3-zCB73hocBx0JBXSBld6hlQHlwLKccfgpi0mJ4cGCN5u5JUAnFs3RdHXDRpSaVXXGeCYUUimFsYMQzXANB5W8m_IcY6AWSox8ye5xnAY9-NWiRQnW_FqpSUPJvjxDVj2WQeg");'></div>
+                                    Dr. Emily Chen
+                                </td>
+<td class="p-4 text-[#64748b]">Professor</td>
+<td class="p-4">
+<div class="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<span class="text-[10px] text-[#64748b] mt-1 block">3/4 Classes</span>
+</td>
+<td class="p-4"><span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-1 rounded text-xs font-medium">Available</span></td>
+<td class="p-4 text-right"><button class="text-gray-400 hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></td>
+</tr>
+<tr class="border-b border-gray-50 dark:border-[#2A3B4D] hover:bg-gray-50 dark:hover:bg-[#2A3B4D]/50 transition-colors">
+<td class="p-4 font-medium flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-600 font-bold text-xs">MR</div>
+                                    Prof. Michael Ross
+                                </td>
+<td class="p-4 text-[#64748b]">Assoc. Professor</td>
+<td class="p-4">
+<div class="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 25%"></div>
+</div>
+<span class="text-[10px] text-[#64748b] mt-1 block">1/4 Classes</span>
+</td>
+<td class="p-4"><span class="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 px-2 py-1 rounded text-xs font-medium">In Class</span></td>
+<td class="p-4 text-right"><button class="text-gray-400 hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-[#2A3B4D]/50 transition-colors">
+<td class="p-4 font-medium flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-600 font-bold text-xs">JL</div>
+                                    Dr. Jessica Lee
+                                </td>
+<td class="p-4 text-[#64748b]">Asst. Professor</td>
+<td class="p-4">
+<div class="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+<span class="text-[10px] text-[#64748b] mt-1 block">4/4 Classes</span>
+</td>
+<td class="p-4"><span class="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 px-2 py-1 rounded text-xs font-medium">Busy</span></td>
+<td class="p-4 text-right"><button class="text-gray-400 hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>
