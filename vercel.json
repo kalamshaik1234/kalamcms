@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/CMS/index.html" },
+    { "source": "/:path*", "destination": "/CMS/:path*" }
+  ]
+}
